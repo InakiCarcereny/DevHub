@@ -3,9 +3,9 @@ import type { JSX } from "react";
 import { Link } from "react-router-dom";
 import { NavList } from "@/components/NavList";
 import { Separator } from "@/components/Separator";
+import { TagList } from "@/components/TagList";
 import { UserCard } from "@/components/UserCard";
 
-// TODO(tags): <TagList /> cuando se integre la rama de tags.
 // TODO(auth): <LogoutButton /> cuando se integre la rama de auth.
 export function NavigationSideBar(): JSX.Element {
   return (
@@ -23,6 +23,8 @@ export function NavigationSideBar(): JSX.Element {
         <nav className="w-full">
           <NavList />
         </nav>
+
+        <TagList />
       </div>
 
       <div className="flex flex-col gap-2">
