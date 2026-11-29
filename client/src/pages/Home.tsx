@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
-
+import { Composer } from "@/components/Composer";
 import { getPosts } from "@/api/posts";
 import { PostList } from "@/components/PostList";
 import type { Post } from "@/types/post";
@@ -53,6 +53,8 @@ export default function Home(): JSX.Element {
 
   return (
     <section className="space-y-6">
+      <Composer onPublished={loadPosts} />
+
       <PostList emptyMessage="Todavía no hay publicaciones." posts={posts} />
     </section>
   );

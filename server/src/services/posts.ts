@@ -65,7 +65,7 @@ export function createPost(input: CreatePostInput): Post {
   const now = new Date().toISOString();
 
   const post: Post = {
-    author: { avatarUrl: null, username: "valentin" },
+    author: { avatarUrl: null, username: "inaki.carcereny" },
     codeFilename: input.codeFilename ?? null,
     codeLanguage: input.codeLanguage ?? null,
     codeSnippet: input.codeSnippet ?? null,
@@ -77,7 +77,7 @@ export function createPost(input: CreatePostInput): Post {
     isOwnPost: true,
     likesCount: 0,
     sharesCount: 0,
-    tags: input.tags ?? [],
+    tags: (input.tags ?? []).map((label) => ({ id: `tag-${label}`, label })),
     title: input.title,
     type: input.type ?? "snippet",
     viewer: { bookmarked: false, liked: false, reposted: false },
