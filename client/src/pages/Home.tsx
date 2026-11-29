@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
-import { Composer } from "@/components/Composer";
+
 import { getPosts } from "@/api/posts";
+import { Composer } from "@/components/Composer";
 import { PostList } from "@/components/PostList";
+import { Button } from "@/components/ui/Button";
 import type { Post } from "@/types/post";
 
 export default function Home(): JSX.Element {
@@ -10,7 +12,7 @@ export default function Home(): JSX.Element {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadPosts = useCallback(async () => {
+  const loadPosts = useCallback(async (): Promise<void> => {
     setLoading(true);
     setError(null);
 
@@ -28,34 +30,26 @@ export default function Home(): JSX.Element {
     void loadPosts();
   }, [loadPosts]);
 
-  if (loading) {
-    return <p className="text-slate-500">Cargando publicaciones…</p>;
-  }
-
-  if (error !== null) {
-    return (
-      <section className="space-y-4">
-        <p className="text-red-500">{error}</p>
-        <button
-          type="button"
-          onClick={() => void loadPosts()}
-          className="rounded bg-slate-900 px-4 py-2 font-medium text-white"
-        >
-          Reintentar
-        </button>
-      </section>
-    );
-  }
-
-  if (posts.length === 0) {
-    return <p className="text-slate-500">Todavía no hay publicaciones.</p>;
-  }
-
   return (
     <section className="space-y-6">
       <Composer onPublished={loadPosts} />
 
-      <PostList emptyMessage="Todavía no hay publicaciones." posts={posts} />
+      {loading && (
+        <p className="text-center font-light text-[#7e8288] text-sm">Cargando publicaciones…</p>
+      )}
+
+      {error !== null && (
+        <section className="space-y-4">
+          <p className="text-red-500">{error}</p>
+          <Button onClick={() => void loadPosts()} type="button" variant="secondary">
+            Reintentar
+          </Button>
+        </section>
+      )}
+
+      {!loading && error === null && (
+        <PostList emptyMessage="Todavía no hay publicaciones." posts={posts} />
+      )}
     </section>
   );
 }
