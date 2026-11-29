@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 
 export default function AuthLayout(): JSX.Element {
   return (
-    <div className="flex min-h-screen items-center justify-center">
+    <div className="flex min-h-screen w-full">
       <Outlet />
     </div>
   );
