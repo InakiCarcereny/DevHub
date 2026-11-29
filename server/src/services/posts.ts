@@ -18,7 +18,7 @@ export interface CreatePostInput {
   codeLanguage?: string | null;
   codeFilename?: string | null;
   imageUrl?: string | null;
-  tags?: Post["tags"];
+  tags?: string[];
 }
 
 export function getPosts(options: {

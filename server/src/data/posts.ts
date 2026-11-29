@@ -2,7 +2,7 @@ import type { Post } from "@/types/post";
 
 export const mockPosts: Post[] = [
   {
-    author: { avatarUrl: null, username: "valentin" },
+    author: { avatarUrl: null, username: "inaki.carcereny" },
     codeFilename: null,
     codeLanguage: null,
     codeSnippet: null,
@@ -24,7 +24,7 @@ export const mockPosts: Post[] = [
     viewer: { bookmarked: false, liked: false, reposted: false },
   },
   {
-    author: { avatarUrl: null, username: "inaki" },
+    author: { avatarUrl: null, username: "valentin.de.pascale" },
     codeFilename: "reverse.ts",
     codeLanguage: "typescript",
     codeSnippet: "const reverse = (value: string) => value.split('').reverse().join('');",
@@ -42,7 +42,7 @@ export const mockPosts: Post[] = [
     viewer: { bookmarked: true, liked: true, reposted: false },
   },
   {
-    author: { avatarUrl: null, username: "joaquin" },
+    author: { avatarUrl: null, username: "joaquin.marcilese" },
     codeFilename: null,
     codeLanguage: null,
     codeSnippet: null,
@@ -64,7 +64,7 @@ export const mockPosts: Post[] = [
     viewer: { bookmarked: false, liked: false, reposted: false },
   },
   {
-    author: { avatarUrl: null, username: "valentin" },
+    author: { avatarUrl: null, username: "inaki.carcereny" },
     codeFilename: "useEffectExample.tsx",
     codeLanguage: "typescript",
     codeSnippet: "useEffect(() => {\n  fetchData();\n}, [userId]);",
@@ -75,7 +75,7 @@ export const mockPosts: Post[] = [
     id: "post-4",
     imageUrl: null,
     isOwnPost: true,
-    isPinned: true,
+    isPinned: false,
     likesCount: 15,
     sharesCount: 3,
     tags: [
@@ -84,10 +84,10 @@ export const mockPosts: Post[] = [
     ],
     title: "Hook useEffect explicado con un ejemplo",
     type: "article",
-    viewer: { bookmarked: false, liked: true, reposted: false },
+    viewer: { bookmarked: false, liked: false, reposted: false },
   },
   {
-    author: { avatarUrl: null, username: "inaki" },
+    author: { avatarUrl: null, username: "valentin.de.pascale" },
     codeFilename: "db.js",
     codeLanguage: "javascript",
     codeSnippet:
@@ -109,7 +109,7 @@ export const mockPosts: Post[] = [
     viewer: { bookmarked: false, liked: false, reposted: false },
   },
   {
-    author: { avatarUrl: null, username: "joaquin" },
+    author: { avatarUrl: null, username: "joaquin.marcilese" },
     codeFilename: null,
     codeLanguage: null,
     codeSnippet: null,
@@ -121,7 +121,7 @@ export const mockPosts: Post[] = [
     imageUrl: null,
     isOwnPost: false,
     likesCount: 7,
-    repostedBy: "inaki",
+    repostedBy: "inaki.carcereny",
     sharesCount: 1,
     tags: [
       { id: "tag-9", label: "monorepo" },
