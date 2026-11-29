@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import type { ZodError, ZodTypeAny } from "zod";
-import { CURRENT_USER_ID, mockUsers } from "../data/users";
 import { comments } from "../mocks/comments.mock";
 import {
   createCommentSchema,
@@ -10,21 +9,30 @@ import {
 } from "../schemas/comment";
 import type { Comment } from "../types/comment";
 
-const SORT_FIELDS = ["createdAt"] as const;
-type SortField = (typeof SORT_FIELDS)[number];
+// El login del prototipo es simulado: las mutaciones actúan siempre como este usuario.
+const MOCK_CURRENT_USER = { id: "mock-user-1", username: "iñaki", avatarUrl: null };
 
-function isSortField(value: string): value is SortField {
-  return (SORT_FIELDS as readonly string[]).includes(value);
-}
+const DEFAULT_LIMIT = 10;
+const MAX_LIMIT = 100;
 
-function sendNotFound(res: Response): void {
-  res.status(404).json({ error: "Comentario no encontrado" });
+function toPositiveInt(value: unknown, fallback: number): number {
+  const parsed = typeof value === "string" ? Number.parseInt(value, 10) : Number.NaN;
+
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
 function sendValidationError(res: Response, error: ZodError): void {
-  res.status(400).json({ error: error.issues[0]?.message ?? "Datos inválidos" });
+  res.status(400).json({ message: "Datos inválidos", errors: error.flatten().fieldErrors });
 }
 
+function sendNotFound(res: Response): void {
+  res.status(404).json({ message: "Comentario no encontrado" });
+}
+
+/**
+ * GET /api/v1/comments?idPost=&idParent=&idUser=&page=&limit=&sortBy=&order=
+ * Solo se puede ordenar por createdAt. idParent=null devuelve los comentarios de primer nivel.
+ */
 export function listComments(req: Request, res: Response): void {
   const { idPost, idParent, idUser } = req.query;
   let items: Comment[] = comments;
@@ -43,28 +51,25 @@ export function listComments(req: Request, res: Response): void {
     items = items.filter((comment) => comment.idParent === idParent);
   }
 
-  const page = Number(req.query.page) || 1;
-  const limit = Number(req.query.limit) || 10;
-  const requestedSortBy = String(req.query.sortBy ?? "createdAt");
-  const sortBy: SortField = isSortField(requestedSortBy) ? requestedSortBy : "createdAt";
-  const order = String(req.query.order ?? "desc") === "desc" ? "desc" : "asc";
+  const page = toPositiveInt(req.query.page, 1);
+  const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_LIMIT), MAX_LIMIT);
+  const direction = req.query.order === "asc" ? 1 : -1;
 
-  const sorted = [...items].sort((a, b) =>
-    order === "asc" ? a[sortBy].localeCompare(b[sortBy]) : b[sortBy].localeCompare(a[sortBy]),
-  );
+  const sorted = [...items].sort((a, b) => {
+    if (a.createdAt === b.createdAt) return 0;
+    return a.createdAt < b.createdAt ? -direction : direction;
+  });
 
   const start = (page - 1) * limit;
+  const totalPages = Math.max(1, Math.ceil(sorted.length / limit));
+
   res.json({
     data: sorted.slice(start, start + limit),
-    meta: {
-      limit,
-      page,
-      total: items.length,
-      totalPages: Math.ceil(items.length / limit),
-    },
+    meta: { page, limit, total: sorted.length, totalPages },
   });
 }
 
+/** GET /api/v1/comments/:id */
 export function getComment(req: Request, res: Response): void {
   const comment = comments.find((item) => item.id === req.params.id);
 
@@ -76,6 +81,7 @@ export function getComment(req: Request, res: Response): void {
   res.json(comment);
 }
 
+/** POST /api/v1/comments: responde 201 con el comentario nuevo, sin guardarlo. */
 export function createComment(req: Request, res: Response): void {
   const parsed = createCommentSchema.safeParse(req.body);
 
@@ -86,25 +92,15 @@ export function createComment(req: Request, res: Response): void {
 
   const { content, idPost, idParent } = parsed.data;
 
-  const currentUser = mockUsers.find((user) => user.id === CURRENT_USER_ID);
-  if (!currentUser) {
-    res.status(404).json({ error: "Usuario no encontrado" });
-    return;
-  }
-
   const created: Comment = {
     id: randomUUID(),
     idPost,
     idParent: idParent ?? null,
-    idUser: currentUser.id,
+    idUser: MOCK_CURRENT_USER.id,
     codeLine: null,
     content,
     createdAt: new Date().toISOString(),
-    author: {
-      id: currentUser.id,
-      username: currentUser.username,
-      avatarUrl: currentUser.avatarUrl,
-    },
+    author: { ...MOCK_CURRENT_USER },
   };
 
   res.status(201).json(created);
@@ -130,18 +126,19 @@ function applyUpdate(req: Request, res: Response, schema: ZodTypeAny): void {
   res.json({ ...existing, ...changes });
 }
 
+/** PUT /api/v1/comments/:id: reemplazo completo (content obligatorio), sin guardar. */
 export function replaceComment(req: Request, res: Response): void {
   applyUpdate(req, res, updateCommentSchema);
 }
 
+/** PATCH /api/v1/comments/:id: actualización parcial, sin guardar. */
 export function patchComment(req: Request, res: Response): void {
   applyUpdate(req, res, updateCommentSchema.partial());
 }
 
+/** DELETE /api/v1/comments/:id: responde 204 sin borrar nada. */
 export function deleteComment(req: Request, res: Response): void {
-  const exists = comments.some((item) => item.id === req.params.id);
-
-  if (!exists) {
+  if (!comments.some((item) => item.id === req.params.id)) {
     sendNotFound(res);
     return;
   }
