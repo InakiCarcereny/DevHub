@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 
 import { likePost, unlikePost } from "@/api/posts";
 
@@ -17,19 +17,45 @@ interface UsePostInteractionsArgs {
 }
 
 interface UsePostInteractionsResult {
+  isBookmarkPending: boolean;
   isLikePending: boolean;
+  isRepostPending: boolean;
   state: PostInteractionsState;
   toggleBookmark: () => void;
   toggleLike: () => void;
   toggleRepost: () => void;
 }
 
+type ToggleResult = { error?: unknown } & Record<string, unknown>;
+type ToggleActionFn = (input: { idPost: string }) => Promise<ToggleResult>;
+type StartTransition = (callback: () => Promise<void> | void) => void;
+
+const toggleLikeAction = async ({
+  idPost,
+  liked,
+}: {
+  idPost: string;
+  liked: boolean;
+}): Promise<ToggleResult> => {
+  try {
+    const post = liked ? await unlikePost(idPost) : await likePost(idPost);
+
+    return { post };
+  } catch (error) {
+    return { error };
+  }
+};
+
+const noopAction = async (): Promise<ToggleResult> => ({ success: true });
+
 export function usePostInteractions({
   idPost,
   initial,
 }: UsePostInteractionsArgs): UsePostInteractionsResult {
   const [state, setState] = useState<PostInteractionsState>(initial);
-  const [isLikePending, setIsLikePending] = useState(false);
+  const [isLikePending, startLikeTransition] = useTransition();
+  const [isRepostPending, startRepostTransition] = useTransition();
+  const [isBookmarkPending, startBookmarkTransition] = useTransition();
 
   useEffect(() => {
     setState({
@@ -49,39 +75,42 @@ export function usePostInteractions({
     initial.reposts,
   ]);
 
-  const toggleLike = (): void => {
-    if (isLikePending) {
-      return;
-    }
+  const runToggle = (
+    isPending: boolean,
+    startTransition: StartTransition,
+    action: ToggleActionFn,
+    buildOptimisticState: (current: PostInteractionsState) => PostInteractionsState,
+  ): void => {
+    if (isPending) return;
 
     const snapshot = state;
+    setState(buildOptimisticState(state));
 
-    setState((current) => ({
-      ...current,
-      liked: !current.liked,
-      likes: current.likes + (current.liked ? -1 : 1),
-    }));
+    startTransition(async () => {
+      const result = await action({ idPost });
 
-    setIsLikePending(true);
-
-    void (async (): Promise<void> => {
-      try {
-        if (snapshot.liked) {
-          await unlikePost(idPost);
-        } else {
-          await likePost(idPost);
-        }
-      } catch {
+      if ("error" in result) {
         setState(snapshot);
-      } finally {
-        setIsLikePending(false);
       }
-    })();
+    });
   };
 
-  // Prototipo: repost y bookmark son locales (asignados a otros alumnos).
+  const toggleLike = (): void => {
+    runToggle(
+      isLikePending,
+      startLikeTransition,
+      (input: { idPost: string }): Promise<ToggleResult> =>
+        toggleLikeAction({ ...input, liked: state.liked }),
+      (current) => ({
+        ...current,
+        liked: !current.liked,
+        likes: current.likes + (current.liked ? -1 : 1),
+      }),
+    );
+  };
+
   const toggleRepost = (): void => {
-    setState((current) => ({
+    runToggle(isRepostPending, startRepostTransition, noopAction, (current) => ({
       ...current,
       reposted: !current.reposted,
       reposts: current.reposts + (current.reposted ? -1 : 1),
@@ -89,11 +118,19 @@ export function usePostInteractions({
   };
 
   const toggleBookmark = (): void => {
-    setState((current) => ({
+    runToggle(isBookmarkPending, startBookmarkTransition, noopAction, (current) => ({
       ...current,
       bookmarked: !current.bookmarked,
     }));
   };
 
-  return { isLikePending, state, toggleBookmark, toggleLike, toggleRepost };
+  return {
+    isBookmarkPending,
+    isLikePending,
+    isRepostPending,
+    state,
+    toggleBookmark,
+    toggleLike,
+    toggleRepost,
+  };
 }
