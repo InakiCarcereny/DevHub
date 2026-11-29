@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { likePost, unlikePost } from "@/api/posts";
+
 export interface PostInteractionsState {
   bookmarked: boolean;
   comments: number;
@@ -15,6 +17,7 @@ interface UsePostInteractionsArgs {
 }
 
 interface UsePostInteractionsResult {
+  isLikePending: boolean;
   state: PostInteractionsState;
   toggleBookmark: () => void;
   toggleLike: () => void;
@@ -22,9 +25,11 @@ interface UsePostInteractionsResult {
 }
 
 export function usePostInteractions({
+  idPost,
   initial,
 }: UsePostInteractionsArgs): UsePostInteractionsResult {
   const [state, setState] = useState<PostInteractionsState>(initial);
+  const [isLikePending, setIsLikePending] = useState(false);
 
   useEffect(() => {
     setState({
@@ -45,13 +50,36 @@ export function usePostInteractions({
   ]);
 
   const toggleLike = (): void => {
+    if (isLikePending) {
+      return;
+    }
+
+    const snapshot = state;
+
     setState((current) => ({
       ...current,
       liked: !current.liked,
       likes: current.likes + (current.liked ? -1 : 1),
     }));
+
+    setIsLikePending(true);
+
+    void (async (): Promise<void> => {
+      try {
+        if (snapshot.liked) {
+          await unlikePost(idPost);
+        } else {
+          await likePost(idPost);
+        }
+      } catch {
+        setState(snapshot);
+      } finally {
+        setIsLikePending(false);
+      }
+    })();
   };
 
+  // Prototipo: repost y bookmark son locales (asignados a otros alumnos).
   const toggleRepost = (): void => {
     setState((current) => ({
       ...current,
@@ -67,5 +95,5 @@ export function usePostInteractions({
     }));
   };
 
-  return { state, toggleBookmark, toggleLike, toggleRepost };
+  return { isLikePending, state, toggleBookmark, toggleLike, toggleRepost };
 }
