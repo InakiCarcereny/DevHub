@@ -44,7 +44,6 @@ export function usePostInteractions({
     initial.reposts,
   ]);
 
-  // Prototipo: los toggles son locales y no persisten en el server todavía.
   const toggleLike = (): void => {
     setState((current) => ({
       ...current,
