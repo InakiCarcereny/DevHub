@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type ModalType = "edit-profile";
+export type ModalType = "create-post" | "edit-profile";
 
 interface ModalStore {
   closeModal: () => void;
