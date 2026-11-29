@@ -30,7 +30,6 @@ export function Composer({ onPublished, showCancel = true }: ComposerProps): JSX
     handleSubmit,
     register,
     reset,
-    setError,
     setValue,
     watch,
   } = useForm<CreatePostInput>({
