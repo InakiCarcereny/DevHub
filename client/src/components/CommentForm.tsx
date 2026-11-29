@@ -32,8 +32,8 @@ export function CommentForm({ idPost, idParent, onSubmit, onDone }: CommentFormP
 
     const result = await onSubmit(data);
 
-    if (!result.ok) {
-      const fieldErrors = Object.entries(result.fieldErrors ?? {});
+    if ("message" in result) {
+      const fieldErrors = Object.entries<string[]>(result.fieldErrors ?? {});
 
       if (fieldErrors.length === 0) {
         setServerError(result.message);
