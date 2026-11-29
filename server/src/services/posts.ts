@@ -1,4 +1,5 @@
 import { mockPosts } from "@/data/posts";
+import { CURRENT_USER_ID, mockFollows, mockUsers } from "@/data/users";
 import type { PaginatedPosts, Post } from "@/types/post";
 
 type UpdatableFields =
@@ -21,18 +22,37 @@ export interface CreatePostInput {
   tags?: string[];
 }
 
+export type FeedTab = "for-you" | "following";
+
+function getFollowingPosts(): Post[] {
+  const followedIds = new Set(
+    mockFollows
+      .filter((follow) => follow.followerId === CURRENT_USER_ID)
+      .map((follow) => follow.userId),
+  );
+
+  const followedUsernames = new Set(
+    mockUsers.filter((user) => followedIds.has(user.id)).map((user) => user.username),
+  );
+
+  return mockPosts.filter((post) => followedUsernames.has(post.author.username));
+}
+
 export function getPosts(options: {
   page?: number;
   limit?: number;
   sortBy?: "createdAt" | "likesCount";
   order?: "asc" | "desc";
+  tab?: FeedTab;
 }): PaginatedPosts {
   const page = Math.max(1, options.page ?? 1);
   const limit = Math.max(1, options.limit ?? 10);
   const sortBy = options.sortBy ?? "createdAt";
   const order = options.order ?? "desc";
 
-  const sorted = [...mockPosts].sort((a, b) => {
+  const source = options.tab === "following" ? getFollowingPosts() : mockPosts;
+
+  const sorted = [...source].sort((a, b) => {
     const result =
       sortBy === "likesCount"
         ? a.likesCount - b.likesCount
@@ -47,7 +67,7 @@ export function getPosts(options: {
     data: sorted.slice(start, start + limit),
     page,
     limit,
-    total: mockPosts.length,
+    total: source.length,
   };
 }
 
@@ -59,6 +79,18 @@ export function getPostsByTag(label: string): Post[] {
   return mockPosts.filter((post) =>
     post.tags.some((tag) => tag.label.toLowerCase() === label.toLowerCase()),
   );
+}
+
+export function getUserPosts(handle: string): Post[] {
+  return [...mockPosts]
+    .filter((post) => post.author.username.toLowerCase() === handle.toLowerCase())
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+}
+
+export function getUserReposts(handle: string): Post[] {
+  return [...mockPosts]
+    .filter((post) => post.repostedBy?.toLowerCase() === handle.toLowerCase())
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
 }
 
 export function createPost(input: CreatePostInput): Post {
@@ -144,16 +176,4 @@ export function removeLike(id: string): Post | undefined {
   post.viewer = { ...post.viewer, liked: false } as Post["viewer"];
 
   return post;
-}
-
-export function getUserPosts(handle: string): Post[] {
-  return [...mockPosts]
-    .filter((post) => post.author.username.toLowerCase() === handle.toLowerCase())
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
-}
-
-export function getUserReposts(handle: string): Post[] {
-  return [...mockPosts]
-    .filter((post) => post.repostedBy?.toLowerCase() === handle.toLowerCase())
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
 }

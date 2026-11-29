@@ -7,8 +7,9 @@ export function getPosts(req: Request, res: Response): void {
   const limit = Number(req.query.limit) || 10;
   const sortBy = String(req.query.sortBy) === "likesCount" ? "likesCount" : "createdAt";
   const order = String(req.query.order) === "asc" ? "asc" : "desc";
+  const tab = String(req.query.tab) === "following" ? "following" : "for-you";
 
-  res.json(postsService.getPosts({ page, limit, sortBy, order }));
+  res.json(postsService.getPosts({ page, limit, sortBy, order, tab }));
 }
 
 export function getPostById(req: Request, res: Response): void {
@@ -17,13 +18,6 @@ export function getPostById(req: Request, res: Response): void {
   if (!post) {
     res.status(404).json({ message: "Post not found" });
     return;
-    export function getPostsByAuthor(req: Request, res: Response): void {
-      res.json({ data: postsService.getUserPosts(req.params.handle) });
-    }
-
-    export function getRepostsByAuthor(req: Request, res: Response): void {
-      res.json({ data: postsService.getUserReposts(req.params.handle) });
-    }
   }
 
   res.json(post);
