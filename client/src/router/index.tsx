@@ -7,15 +7,20 @@ import Bookmarks from "@/pages/Bookmarks";
 import Explore from "@/pages/Explore";
 import FollowList from "@/pages/FollowList";
 import Home from "@/pages/Home";
+import PostDetail from "@/pages/PostDetail";
 import Profile from "@/pages/Profile";
 import TagPage from "@/pages/TagPage";
 import UserProfile from "@/pages/UserProfile";
+import GuestRoute from "@/router/GuestRoute";
 import ProtectedRoute from "@/router/ProtectedRoute";
-import PostDetail from "@/pages/PostDetail";
 
 export const router = createBrowserRouter([
   {
-    element: <AuthLayout />,
+    element: (
+      <GuestRoute>
+        <AuthLayout />
+      </GuestRoute>
+    ),
     children: [
       { path: "/login", element: <Login /> },
       { path: "/register", element: <Register /> },
