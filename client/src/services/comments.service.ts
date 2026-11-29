@@ -8,7 +8,6 @@ export interface ListCommentsParams {
   sortBy?: "createdAt";
   order?: "asc" | "desc";
   idPost?: string;
-  /** "null" devuelve solo los comentarios de primer nivel. */
   idParent?: string;
   idUser?: string;
 }
