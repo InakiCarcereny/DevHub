@@ -1,13 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useSearchParams } from "react-router-dom";
 
-import { getPosts } from "@/api/posts";
+import { getPosts, type FeedTab } from "@/api/posts";
 import { Composer } from "@/components/Composer";
+import { FeedTabs } from "@/components/FeedTabs";
 import { PostList } from "@/components/PostList";
 import { Button } from "@/components/ui/Button";
 import type { Post } from "@/types/post";
 
 export default function Home(): JSX.Element {
+  const [searchParams] = useSearchParams();
+  const activeTab: FeedTab = searchParams.get("tab") === "following" ? "following" : "for-you";
+
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -17,14 +22,14 @@ export default function Home(): JSX.Element {
     setError(null);
 
     try {
-      const response = await getPosts();
+      const response = await getPosts({ tab: activeTab });
       setPosts(response.data);
     } catch {
       setError("No se pudieron cargar las publicaciones.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [activeTab]);
 
   useEffect(() => {
     void loadPosts();
@@ -33,6 +38,10 @@ export default function Home(): JSX.Element {
   return (
     <section className="space-y-6">
       <Composer onPublished={loadPosts} />
+
+      <div className="flex justify-center">
+        <FeedTabs activeTab={activeTab} />
+      </div>
 
       {loading && (
         <p className="text-center font-light text-[#7e8288] text-sm">Cargando publicaciones…</p>
@@ -48,7 +57,7 @@ export default function Home(): JSX.Element {
       )}
 
       {!loading && error === null && (
-        <PostList emptyMessage="Todavía no hay publicaciones." posts={posts} />
+        <PostList emptyMessage="Todavía no hay posts por acá." posts={posts} />
       )}
     </section>
   );
