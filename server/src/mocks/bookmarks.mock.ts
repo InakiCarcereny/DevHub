@@ -1,0 +1,186 @@
+import type { BookmarkedPost, PostType } from "@/types/bookmark";
+
+const authors = {
+  ivan: { id: "mock-user-2", username: "ivan.dev", avatarUrl: null },
+  mica: { id: "mock-user-3", username: "mica_codes", avatarUrl: null },
+  valen: { id: "mock-user-4", username: "valen_dp", avatarUrl: null },
+  joaco: { id: "mock-user-5", username: "joaquin.m", avatarUrl: null },
+};
+
+const COMMENT_COUNTS: Record<string, number> = { "mock-post-1": 7, "mock-post-2": 6 };
+
+function bookmarkedPost(
+  n: number,
+  type: PostType,
+  author: BookmarkedPost["author"],
+  title: string,
+  content: string,
+  code: { language: string; filename: string; snippet: string } | null,
+  tags: string[],
+  counts: { likes: number; shares: number },
+  dates: { createdAt: string; bookmarkedAt: string },
+): BookmarkedPost {
+  const id = `mock-post-${n}`;
+
+  return {
+    id,
+    type,
+    title,
+    content,
+    codeFilename: code?.filename ?? null,
+    codeLanguage: code?.language ?? null,
+    codeSnippet: code?.snippet ?? null,
+    imageUrl: null,
+    createdAt: dates.createdAt,
+    bookmarkedAt: dates.bookmarkedAt,
+    author,
+    tags: tags.map((label) => ({ id: `mock-tag-${label}`, label })),
+    likesCount: counts.likes,
+    commentsCount: COMMENT_COUNTS[id] ?? 0,
+    sharesCount: counts.shares,
+  };
+}
+
+export const bookmarks: BookmarkedPost[] = [
+  bookmarkedPost(
+    1,
+    "article",
+    authors.ivan,
+    "Un mes con Rust en producción",
+    "Che, probé el borrow checker en un proyecto grande por primera vez y la verdad que al principio duele, pero después te salva de mil bugs de concurrencia.",
+    null,
+    ["rust"],
+    { likes: 218, shares: 12 },
+    { createdAt: "2026-11-20T14:30:00Z", bookmarkedAt: "2026-11-27T10:00:00Z" },
+  ),
+  bookmarkedPost(
+    2,
+    "snippet",
+    authors.mica,
+    "Sumar con iteradores",
+    "Snippet rapidito para sumar un vector sin loop manual.",
+    {
+      language: "rust",
+      filename: "main.rs",
+      snippet:
+        'fn main() {\n    let nums = vec![1, 2, 3];\n    let sum: i32 = nums.iter().sum();\n    println!("{sum}");\n}',
+    },
+    ["rust", "ia"],
+    { likes: 41, shares: 3 },
+    { createdAt: "2026-11-21T09:15:00Z", bookmarkedAt: "2026-11-26T18:30:00Z" },
+  ),
+  bookmarkedPost(
+    4,
+    "snippet",
+    authors.valen,
+    "Debounce en 6 líneas",
+    "Un hook mínimo para debouncear un valor en React sin librerías externas.",
+    {
+      language: "typescript",
+      filename: "useDebounce.ts",
+      snippet:
+        "export function useDebounce<T>(value: T, ms = 300): T {\n  const [debounced, setDebounced] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setDebounced(value), ms);\n    return () => clearTimeout(id);\n  }, [value, ms]);\n  return debounced;\n}",
+    },
+    ["react", "typescript"],
+    { likes: 96, shares: 18 },
+    { createdAt: "2026-11-18T11:00:00Z", bookmarkedAt: "2026-11-25T09:20:00Z" },
+  ),
+  bookmarkedPost(
+    5,
+    "article",
+    authors.joaco,
+    "Docker multi-stage para monorepos pnpm",
+    "Cómo reducir la imagen de producción separando build y runtime, y por qué conviene filtrar por paquete con pnpm --filter.",
+    null,
+    ["docker", "pnpm"],
+    { likes: 130, shares: 22 },
+    { createdAt: "2026-11-17T16:45:00Z", bookmarkedAt: "2026-11-24T20:10:00Z" },
+  ),
+  bookmarkedPost(
+    6,
+    "question",
+    authors.mica,
+    "¿Cuándo conviene useReducer en vez de useState?",
+    "Tengo un formulario con 8 campos y reglas cruzadas entre ellos. ¿Vale la pena pasar a useReducer o me estoy complicando?",
+    null,
+    ["react"],
+    { likes: 27, shares: 1 },
+    { createdAt: "2026-11-19T13:20:00Z", bookmarkedAt: "2026-11-24T08:00:00Z" },
+  ),
+  bookmarkedPost(
+    7,
+    "snippet",
+    authors.ivan,
+    "Query con CTE recursiva",
+    "Árbol de comentarios con respuestas anidadas en una sola consulta.",
+    {
+      language: "sql",
+      filename: "comments_tree.sql",
+      snippet:
+        "WITH RECURSIVE thread AS (\n  SELECT * FROM comments WHERE id_parent IS NULL\n  UNION ALL\n  SELECT c.* FROM comments c JOIN thread t ON c.id_parent = t.id\n)\nSELECT * FROM thread;",
+    },
+    ["postgres", "sql"],
+    { likes: 74, shares: 9 },
+    { createdAt: "2026-11-15T10:10:00Z", bookmarkedAt: "2026-11-23T17:45:00Z" },
+  ),
+  bookmarkedPost(
+    8,
+    "article",
+    authors.valen,
+    "Sequelize vs Drizzle: lo que aprendimos migrando",
+    "Comparamos modelos, migraciones y tipado después de portar un schema completo de un ORM al otro.",
+    null,
+    ["sequelize", "drizzle"],
+    { likes: 152, shares: 30 },
+    { createdAt: "2026-11-14T12:00:00Z", bookmarkedAt: "2026-11-22T11:30:00Z" },
+  ),
+  bookmarkedPost(
+    9,
+    "question",
+    authors.joaco,
+    "¿Cómo organizan los tipos compartidos entre client y server?",
+    "En un monorepo pnpm, ¿conviene un paquete aparte o duplicar los tipos? Hoy los copiamos a mano y me preocupa el drift.",
+    null,
+    ["pnpm", "typescript"],
+    { likes: 33, shares: 2 },
+    { createdAt: "2026-11-16T09:40:00Z", bookmarkedAt: "2026-11-21T19:00:00Z" },
+  ),
+  bookmarkedPost(
+    10,
+    "snippet",
+    authors.mica,
+    "Hook para detectar clicks afuera",
+    "Útil para cerrar modales y menús desplegables.",
+    {
+      language: "typescript",
+      filename: "useClickOutside.ts",
+      snippet:
+        'export function useClickOutside(ref: RefObject<HTMLElement>, onOutside: () => void): void {\n  useEffect(() => {\n    const handler = (e: MouseEvent): void => {\n      if (ref.current && !ref.current.contains(e.target as Node)) onOutside();\n    };\n    document.addEventListener("mousedown", handler);\n    return () => document.removeEventListener("mousedown", handler);\n  }, [ref, onOutside]);\n}',
+    },
+    ["react", "hooks"],
+    { likes: 88, shares: 14 },
+    { createdAt: "2026-11-13T15:30:00Z", bookmarkedAt: "2026-11-20T10:15:00Z" },
+  ),
+  bookmarkedPost(
+    11,
+    "article",
+    authors.ivan,
+    "Guía de commits convencionales con commitlint y Husky",
+    "Cómo configurar los hooks para que ningún commit llegue al repo sin pasar lint y formato.",
+    null,
+    ["git", "husky"],
+    { likes: 61, shares: 7 },
+    { createdAt: "2026-11-12T08:00:00Z", bookmarkedAt: "2026-11-19T14:40:00Z" },
+  ),
+  bookmarkedPost(
+    12,
+    "question",
+    authors.valen,
+    "¿Storybook vale la pena en un proyecto chico?",
+    "Estamos armando la librería de componentes del prototipo. ¿Lo mantienen en serio o termina desactualizado?",
+    null,
+    ["storybook", "react"],
+    { likes: 19, shares: 0 },
+    { createdAt: "2026-11-11T17:25:00Z", bookmarkedAt: "2026-11-18T09:05:00Z" },
+  ),
+];
