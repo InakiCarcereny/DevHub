@@ -1,12 +1,11 @@
 import type { JSX } from "react";
+import { PublishButton } from "@/components/PublishButton";
 import { Separator } from "@/components/Separator";
 import { UserAvatar } from "@/components/UserAvatar";
 import { CardWrapper } from "@/components/ui/CardWrapper";
 import { useUserStore } from "@/stores/user-store";
 import { formatDisplayName } from "@/utils/format-display-name";
 
-// TODO(posts): Se deja afuera hasta que se integre la
-// rama de posts, que es quien define ese modal.
 export function UserCard(): JSX.Element | null {
   const user = useUserStore((s) => s.user);
   if (!user) return null;
@@ -39,6 +38,8 @@ export function UserCard(): JSX.Element | null {
           <span className="font-bold text-black">{user.followersCount}</span> seguidores
         </small>
       </div>
+
+      <PublishButton />
     </CardWrapper>
   );
 }

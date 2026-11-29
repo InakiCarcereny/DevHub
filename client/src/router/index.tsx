@@ -11,6 +11,7 @@ import Profile from "@/pages/Profile";
 import TagPage from "@/pages/TagPage";
 import UserProfile from "@/pages/UserProfile";
 import ProtectedRoute from "@/router/ProtectedRoute";
+import PostDetail from "@/pages/PostDetail";
 
 export const router = createBrowserRouter([
   {
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
       { path: "/users/:handle", element: <UserProfile /> },
       { path: "/users/:handle/:tab", element: <FollowList /> },
       { path: "/tags/:tag", element: <TagPage /> },
+      { path: "/posts/:id", element: <PostDetail /> },
     ],
   },
 ]);
