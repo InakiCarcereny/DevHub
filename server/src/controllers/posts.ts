@@ -17,6 +17,13 @@ export function getPostById(req: Request, res: Response): void {
   if (!post) {
     res.status(404).json({ message: "Post not found" });
     return;
+    export function getPostsByAuthor(req: Request, res: Response): void {
+      res.json({ data: postsService.getUserPosts(req.params.handle) });
+    }
+
+    export function getRepostsByAuthor(req: Request, res: Response): void {
+      res.json({ data: postsService.getUserReposts(req.params.handle) });
+    }
   }
 
   res.json(post);
@@ -88,4 +95,12 @@ export function removeLike(req: Request, res: Response): void {
   }
 
   res.json(post);
+}
+
+export function getPostsByAuthor(req: Request, res: Response): void {
+  res.json({ data: postsService.getUserPosts(req.params.handle) });
+}
+
+export function getRepostsByAuthor(req: Request, res: Response): void {
+  res.json({ data: postsService.getUserReposts(req.params.handle) });
 }

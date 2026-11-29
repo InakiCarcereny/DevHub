@@ -60,3 +60,15 @@ export async function unlikePost(id: string): Promise<Post> {
 
   return response.data;
 }
+
+export async function getUserPosts(handle: string): Promise<Post[]> {
+  const response = await api.get<{ data: Post[] }>(`/v1/posts/author/${handle}`);
+
+  return response.data.data;
+}
+
+export async function getUserReposts(handle: string): Promise<Post[]> {
+  const response = await api.get<{ data: Post[] }>(`/v1/posts/author/${handle}/reposts`);
+
+  return response.data.data;
+}

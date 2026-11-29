@@ -145,3 +145,15 @@ export function removeLike(id: string): Post | undefined {
 
   return post;
 }
+
+export function getUserPosts(handle: string): Post[] {
+  return [...mockPosts]
+    .filter((post) => post.author.username.toLowerCase() === handle.toLowerCase())
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+}
+
+export function getUserReposts(handle: string): Post[] {
+  return [...mockPosts]
+    .filter((post) => post.repostedBy?.toLowerCase() === handle.toLowerCase())
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+}
