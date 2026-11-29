@@ -10,6 +10,7 @@ import Profile from "@/pages/Profile";
 import TagPage from "@/pages/TagPage";
 import UserProfile from "@/pages/UserProfile";
 import ProtectedRoute from "@/router/ProtectedRoute";
+import PostDetail from "@/pages/PostDetail";
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       { path: "/", element: <Home /> },
+      { path: "/posts/:id", element: <PostDetail /> },
       { path: "/explore", element: <Explore /> },
       { path: "/bookmarks", element: <Bookmarks /> },
       { path: "/profile", element: <Profile /> },
