@@ -1,3 +1,5 @@
+![Preview](/docs/assets/project-preview.png)
+
 <div align="center">
 
 # DevHub
@@ -6,12 +8,12 @@
 
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
 ![Express](https://img.shields.io/badge/express-%23000000.svg?style=for-the-badge&logo=express&logoColor=white)
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
 ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![Sequelize](https://img.shields.io/badge/sequelize-%2352B0E7.svg?style=for-the-badge&logo=sequelize&logoColor=white)
 ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+
+[![CI](https://github.com/InakiCarcereny/DevHub/actions/workflows/ci.yml/badge.svg)](https://github.com/InakiCarcereny/DevHub/actions/workflows/ci.yml)
 
 ## Integrantes - Grupo N-4
 
@@ -29,6 +31,64 @@ El proyecto es un **monorepo** con dos paquetes independientes:
 
 - **`server`**: API REST en Express + Sequelize + PostgreSQL, escrita en TypeScript.
 - **`client`**: aplicación en React + Vite + Tailwind CSS, escrita en TypeScript.
+
+---
+
+## Estructura del proyecto
+
+```
+DevHub/
+├── .github/
+│   └── workflows/
+│       └── ci.yml         # Pipeline de CI (lint, typecheck, test, build)
+├── .husky/                # Git hooks (pre-commit, commit-msg, etc.)
+├── .vscode/               # Configuración del editor para el equipo
+├── docs/                  # Documentación técnica (ver docs/README.md para el índice)
+│   ├── architecture.md    # Arquitectura, capas y diagramas de flujo
+│   ├── api.md             # Qué endpoints existen y link a la colección de Postman
+│   └── testing/           # Convención para documentar casos de test
+├── client/                # SPA de React + Vite
+│   ├── public/             # Assets estáticos (favicon, OG image, manifest)
+│   └── src/
+│       ├── api/            # Cliente de Axios
+│       ├── components/     # Componentes de React reutilizables
+│       ├── hooks/          # Custom hooks
+│       ├── layouts/        # Layouts compartidos (MainLayout, sidebars)
+│       ├── pages/          # Páginas/vistas
+│       ├── router/         # Definición de rutas (react-router-dom)
+│       ├── schemas/        # Esquemas de validación (Zod)
+│       ├── services/       # Funciones que llaman a la API
+│       ├── stores/         # Estado global (Zustand)
+│       ├── test/           # Setup de Vitest
+│       ├── types/          # Tipos de TypeScript
+│       └── utils/          # Funciones utilitarias
+├── server/                 # API REST en Express
+│   └── src/
+│       ├── config/          # Configuración (conexión a DB, etc.)
+│       ├── controllers/     # Lógica de cada endpoint
+│       ├── data/            # Datos mockeados en memoria (ver docs/architecture.md)
+│       ├── errors/          # Errores personalizados
+│       ├── middlewares/     # Middlewares de Express
+│       ├── models/          # Modelos de Sequelize
+│       ├── routes/          # Definición de rutas
+│       ├── schemas/         # Esquemas de validación (Zod)
+│       ├── services/        # Lógica de integración externa
+│       ├── tests/           # Tests del server
+│       ├── types/           # Tipos de TypeScript
+│       └── utils/           # Funciones utilitarias
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .nvmrc
+├── .prettierrc.json
+├── commitlint.config.cjs  # Reglas para mensajes de commit
+├── docker-compose.yml     # Orquestación de contenedores (client + server + DB)
+├── eslint.config.js       # Configuración de linting
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+└── README.md
+```
 
 ---
 
@@ -64,32 +124,29 @@ cp server/.env.example server/.env
 cp client/.env.example client/.env
 ```
 
+Variables necesarias:
+
 **`server/.env`**
 
-```env
-PORT=3000
-
-DB_NAME=devhub_db
-DB_USER=postgres
-DB_PASSWORD=
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DIALECT=postgres
-
-# Auth.js
-AUTH_SECRET=
-
-# Cloudinary
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-```
+| Variable                | Para qué sirve                                                      | Valor de ejemplo / cómo obtenerlo                                    |
+| ----------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `PORT`                  | Puerto en el que escucha el server de Express.                      | `3000`                                                               |
+| `DB_NAME`               | Nombre de la base de datos Postgres.                                | `devhub_db`                                                          |
+| `DB_USER`               | Usuario de Postgres.                                                | `postgres`                                                           |
+| `DB_PASSWORD`           | Contraseña del usuario de Postgres.                                 | Vacío si tu instancia local no tiene password.                       |
+| `DB_HOST`               | Host de Postgres.                                                   | `127.0.0.1`                                                          |
+| `DB_PORT`               | Puerto de Postgres.                                                 | `5432`                                                               |
+| `DB_DIALECT`            | Dialecto que usa Sequelize.                                         | `postgres`                                                           |
+| `AUTH_SECRET`           | Clave usada por Auth.js para firmar sesiones/tokens.                | Cualquier string random y largo, ej. generado con `npx auth secret`. |
+| `CLOUDINARY_CLOUD_NAME` | Nombre de la cuenta de Cloudinary donde se suben imágenes.          | Panel de Cloudinary → Dashboard → "Cloud name".                      |
+| `CLOUDINARY_API_KEY`    | Credencial de API de Cloudinary.                                    | Panel de Cloudinary → Dashboard → "API Key".                         |
+| `CLOUDINARY_API_SECRET` | Secreto de API de Cloudinary. **No commitear nunca el valor real.** | Panel de Cloudinary → Dashboard → "API Secret".                      |
 
 **`client/.env`**
 
-```env
-VITE_API_URL=http://localhost:3000/api
-```
+| Variable       | Para qué sirve                             | Valor de ejemplo / cómo obtenerlo |
+| -------------- | ------------------------------------------ | --------------------------------- |
+| `VITE_API_URL` | URL base de la API que consume el cliente. | `http://localhost:3000/api`       |
 
 ### 4. Levantar la base de datos
 
@@ -112,28 +169,38 @@ Asegurate de que `server/.env` apunte correctamente a tu instancia.
 No hay migraciones manuales: al levantar el server, Sequelize sincroniza los modelos (`users`, `posts`) automáticamente contra la base de datos indicada en `.env`.
 
 ### 6. Levantar el proyecto en desarrollo
- 
+
 **Opción A — todo junto, en una sola terminal:**
- 
+
 ```bash
 pnpm dev
 ```
- 
+
 Levanta `server` (http://localhost:3000) y `client` (http://localhost:5173) en paralelo, con la salida de cada uno prefijada (`server dev:` / `client dev:`).
- 
+
 **Opción B — por separado, en dos terminales:**
- 
+
 ```bash
 # Terminal 1 - server (http://localhost:3000)
 pnpm dev:server
- 
+
 # Terminal 2 - client (http://localhost:5173)
 pnpm dev:client
 ```
- 
+
 Útil si querés reiniciar o filtrar los logs de uno de los dos sin afectar al otro.
 
-### 7. (Opcional) Levantar todo con Docker
+### 7. Verificar que todo funciona
+
+Antes de ponerte a cambiar código, corré la misma validación que corre en CI:
+
+```bash
+pnpm ci
+```
+
+Esto corre lint, typecheck (client y server) y los tests (ver [tabla de scripts](#scripts-disponibles)). Si falla acá, es un problema de entorno (versión de Node, dependencias, `.env`), no de tu código.
+
+### 8. (Opcional) Levantar todo con Docker
 
 Si preferís correr la app completa (server + client + Postgres) en contenedores:
 
@@ -156,6 +223,46 @@ pnpm build:client   # compila TS + build de Vite a client/dist
 
 ---
 
+## Scripts disponibles
+
+### Desarrollo
+
+| Script                 | Qué hace                                                                 |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`             | Levanta `server` y `client` en paralelo.                                 |
+| `pnpm dev:server`      | Levanta solo el `server` (`http://localhost:3000`).                      |
+| `pnpm dev:client`      | Levanta solo el `client` (`http://localhost:5173`).                      |
+| `pnpm build:server`    | Compila el `server` a `server/dist`.                                     |
+| `pnpm build:client`    | Compila y empaqueta el `client` a `client/dist`.                         |
+| `pnpm start:server`    | Sirve el build de producción del `server` (correr `build:server` antes). |
+| `pnpm storybook`       | Levanta Storybook del `client`.                                          |
+| `pnpm build-storybook` | Genera el build estático de Storybook.                                   |
+
+### Calidad de código
+
+| Script                  | Qué hace                                                            |
+| ----------------------- | ------------------------------------------------------------------- |
+| `pnpm lint`             | Corre ESLint sobre todo el repo.                                    |
+| `pnpm lint:fix`         | Igual que `lint`, pero corrigiendo automáticamente lo que se pueda. |
+| `pnpm format`           | Formatea el código con Prettier.                                    |
+| `pnpm typecheck:client` | Corre el compilador de TypeScript del `client` sin emitir archivos. |
+| `pnpm typecheck:server` | Corre el compilador de TypeScript del `server` sin emitir archivos. |
+
+### Testing
+
+| Script             | Qué hace                                     |
+| ------------------ | -------------------------------------------- |
+| `pnpm test:client` | Corre los tests del `client` (`vitest run`). |
+| `pnpm test:server` | Corre los tests del `server` (`vitest run`). |
+
+### Validación completa
+
+| Script    | Qué hace                                                                                                                                                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm ci` | `lint && typecheck:client && typecheck:server && test:client && test:server` — la misma secuencia que corre el workflow de CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)), pensada para fallar temprano. Correla antes de abrir un PR. |
+
+---
+
 ## Flujo y metodología de trabajo
 
 | Rama         | Descripción                             |
@@ -168,6 +275,14 @@ pnpm build:client   # compila TS + build de Vite a client/dist
 | `fix/*`      | Corrección de errores                   |
 | `chore/*`    | Tareas de mantenimiento y configuración |
 | `test/*`     | Pruebas de código                       |
+
+### Del cambio al merge
+
+1. **Cambio acotado** en una rama `feature/*` (o `fix/*`, `refactor/*`, etc.) desde `dev`.
+2. **Validación local**: `pnpm ci` antes de pushear (ver [Scripts disponibles](#scripts-disponibles)).
+3. **Pull Request** contra `dev`, con una descripción que se pueda revisar sin pedirle contexto al autor.
+4. **CI automática**: el push/PR dispara el mismo chequeo (`lint`, `typecheck`, `test`) vía GitHub Actions ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)). Reusar los mismos comandos en local y en CI evita que algo pase en una máquina y falle en la otra.
+5. **Merge** solo si CI pasa y el PR tiene revisión. `main` se reserva para versiones listas para desplegar.
 
 ---
 
@@ -276,8 +391,21 @@ pnpm format       # formatea todo el repo con Prettier
 - [Render](https://render.com/)
 - [Vercel](https://vercel.com/)
 
+---
+
+## Más información
+
+Este README cubre lo necesario para instalar, levantar y entender el proyecto a alto nivel. Para profundizar:
+
+- [`docs/README.md`](./docs/README.md) — índice completo de la documentación.
+- [`docs/architecture.md`](./docs/architecture.md) — cómo están organizadas las capas y cómo fluye una operación de punta a punta.
+- [`docs/api.md`](./docs/api.md) — qué endpoints están implementados y link a la colección de Postman.
+- [`docs/testing/`](./docs/testing/) — convención para documentar casos de test a medida que se escriban.
+
+---
+
 <div align="center">
 
 Proyecto Final Integrador — UTN (Universidad Tecnológica Nacional)
- 
+
 </div>
