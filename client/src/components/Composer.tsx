@@ -76,7 +76,16 @@ export function Composer({ onPublished, showCancel = true }: ComposerProps): JSX
 
     startTransition(async () => {
       try {
-        await createPost(data);
+        await createPost({
+          codeFilename: data.codeFilename,
+          codeLanguage: data.codeLanguage,
+          codeSnippet: data.codeSnippet,
+          content: data.content,
+          imageUrl: data.imageUrl,
+          tags: data.tags,
+          title: data.title,
+          type: data.type,
+        });
         resetComposer();
         onPublished?.();
       } catch (error) {
@@ -85,7 +94,6 @@ export function Composer({ onPublished, showCancel = true }: ComposerProps): JSX
       }
     });
   };
-
   return (
     <CardWrapper>
       <form className="flex flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>

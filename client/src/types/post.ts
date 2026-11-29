@@ -52,5 +52,5 @@ export interface CreatePostInput {
   codeLanguage?: string | null;
   codeFilename?: string | null;
   imageUrl?: string | null;
-  tags?: PostTag[];
+  tags?: string[];
 }
