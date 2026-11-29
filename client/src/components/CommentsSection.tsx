@@ -1,6 +1,6 @@
 import type { JSX } from "react";
-import { CommentForm } from "@/components/comments/CommentForm";
-import { CommentList } from "@/components/comments/CommentList";
+import { CommentForm } from "@/components/CommentForm";
+import { CommentList } from "@/components/CommentList";
 import { useComments } from "@/hooks/useComments";
 
 interface CommentsSectionProps {

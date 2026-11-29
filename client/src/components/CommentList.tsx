@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { CommentItem } from "@/components/comments/CommentItem";
+import { CommentItem } from "@/components/CommentItem";
 import type { SubmitCommentResult } from "@/hooks/useComments";
 import type { CreateCommentInput } from "@/schemas/comment";
 import type { CommentThread } from "@/types/comment";

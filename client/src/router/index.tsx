@@ -5,8 +5,8 @@ import Login from "@/pages/auth/Login";
 import Register from "@/pages/auth/Register";
 import Bookmarks from "@/pages/Bookmarks";
 import Explore from "@/pages/Explore";
-import FollowList from "@/pages/FollowList";
 import Home from "@/pages/Home";
+import PostComments from "@/pages/PostComments";
 import Profile from "@/pages/Profile";
 import TagPage from "@/pages/TagPage";
 import UserProfile from "@/pages/UserProfile";
@@ -30,10 +30,9 @@ export const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/explore", element: <Explore /> },
       { path: "/bookmarks", element: <Bookmarks /> },
+      { path: "/posts/:id/comments", element: <PostComments /> },
       { path: "/profile", element: <Profile /> },
-      { path: "/profile/:tab", element: <FollowList /> },
       { path: "/users/:handle", element: <UserProfile /> },
-      { path: "/users/:handle/:tab", element: <FollowList /> },
       { path: "/tags/:tag", element: <TagPage /> },
     ],
   },

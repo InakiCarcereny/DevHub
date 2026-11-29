@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { useState } from "react";
-import { CommentAvatar } from "@/components/comments/CommentAvatar";
-import { CommentForm } from "@/components/comments/CommentForm";
+import { CommentAvatar } from "@/components/CommentAvatar";
+import { CommentForm } from "@/components/CommentForm";
 import type { SubmitCommentResult } from "@/hooks/useComments";
 import type { CreateCommentInput } from "@/schemas/comment";
 import type { CommentThread } from "@/types/comment";

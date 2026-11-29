@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { JSX } from "react";
 import { useState } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
-import { CommentAvatar } from "@/components/comments/CommentAvatar";
+import { CommentAvatar } from "@/components/CommentAvatar";
 import type { SubmitCommentResult } from "@/hooks/useComments";
 import { type CreateCommentInput, createCommentSchema } from "@/schemas/comment";
 
