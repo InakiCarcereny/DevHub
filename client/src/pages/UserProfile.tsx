@@ -1,11 +1,13 @@
 import type { JSX } from "react";
 import { useEffect, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
-import { PostsPlaceholder } from "@/components/PostsPlaceholder";
+import { getUserPosts, getUserReposts } from "@/api/posts";
+import { PostList } from "@/components/PostList";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { ProfileTabs } from "@/components/ProfileTabs";
 import { getUserByUsername } from "@/services/users";
 import { useUserStore } from "@/stores/user-store";
+import type { Post } from "@/types/post";
 import type { UserProfile as UserProfileType } from "@/types/user";
 
 export default function UserProfile(): JSX.Element {
@@ -15,6 +17,8 @@ export default function UserProfile(): JSX.Element {
   const [profile, setProfile] = useState<UserProfileType | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [userPosts, setUserPosts] = useState<Post[]>([]);
+  const [userReposts, setUserReposts] = useState<Post[]>([]);
 
   useEffect(() => {
     if (!handle) return;
@@ -28,6 +32,23 @@ export default function UserProfile(): JSX.Element {
       setProfile(data);
       setNotFound(!data);
       setLoading(false);
+    });
+
+    return (): void => {
+      active = false;
+    };
+  }, [handle]);
+
+  useEffect(() => {
+    if (!handle) return;
+
+    let active = true;
+
+    void Promise.all([getUserPosts(handle), getUserReposts(handle)]).then(([posts, reposts]) => {
+      if (!active) return;
+
+      setUserPosts(posts);
+      setUserReposts(reposts);
     });
 
     return (): void => {
@@ -52,8 +73,8 @@ export default function UserProfile(): JSX.Element {
       <ProfileHeader isFollowing={profile.isFollowing} isOwnProfile={false} profile={profile} />
 
       <ProfileTabs
-        postsSlot={<PostsPlaceholder message="Todavía no hay posts para mostrar." />}
-        repostsSlot={<PostsPlaceholder message="Todavía no hizo reposts." />}
+        postsSlot={<PostList emptyMessage="Todavía no hay posts para mostrar." posts={userPosts} />}
+        repostsSlot={<PostList emptyMessage="Todavía no hizo reposts." posts={userReposts} />}
       />
     </div>
   );
