@@ -7,13 +7,5 @@ interface PostCardAvatarProps {
 }
 
 export function PostCardAvatar({ avatarUrl, username }: PostCardAvatarProps): JSX.Element {
-  return (
-    <UserAvatar
-      avatarUrl={avatarUrl}
-      className="h-9 w-9"
-      iconSize={20}
-      imageSize={36}
-      username={username}
-    />
-  );
+  return <UserAvatar avatarUrl={avatarUrl} className="h-9 w-9" iconSize={20} username={username} />;
 }

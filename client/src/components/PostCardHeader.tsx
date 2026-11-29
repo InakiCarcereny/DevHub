@@ -1,7 +1,7 @@
 import { MoreHorizontal } from "lucide-react";
 import type { JSX } from "react";
 import { PostCardAvatar } from "@/components/PostCardAvatar";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
 import type { Post } from "@/types/post";
 import { formatDisplayName } from "@/utils/format-display-name";
 import { formatRelativeTime } from "@/utils/format-relative-time";

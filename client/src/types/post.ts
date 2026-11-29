@@ -1,9 +1,8 @@
-export type PostType = "snippet" | "article" | "question";
+export type PostType = "article" | "question" | "snippet";
 
 export interface PostAuthor {
-  id: string;
-  username: string;
   avatarUrl: string | null;
+  username: string;
 }
 
 export interface PostTag {
@@ -11,21 +10,31 @@ export interface PostTag {
   label: string;
 }
 
+export interface PostViewer {
+  bookmarked: boolean;
+  liked: boolean;
+  reposted: boolean;
+}
+
 export interface Post {
-  id: string;
-  title: string;
-  content: string;
-  type: PostType;
-  codeSnippet: string | null;
-  codeLanguage: string | null;
-  codeFilename: string | null;
-  imageUrl: string | null;
-  createdAt: string;
-  updatedAt: string;
   author: PostAuthor;
-  tags: PostTag[];
+  codeFilename: string | null;
+  codeLanguage: string | null;
+  codeSnippet: string | null;
+  commentsCount: number;
+  content: string;
+  createdAt: string;
+  id: string;
+  imageUrl: string | null;
+  isOwnPost: boolean;
+  isPinned?: boolean;
   likesCount: number;
-  likedByCurrentUser: boolean;
+  repostedBy?: string;
+  sharesCount: number;
+  tags: PostTag[];
+  title: string;
+  type: PostType;
+  viewer?: PostViewer;
 }
 
 export interface PaginatedPosts {

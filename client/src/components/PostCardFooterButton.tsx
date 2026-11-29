@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { JSX, MouseEvent } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/utils/cn";
 
 interface PostCardFooterButtonProps {
   activeClassName: string;
