@@ -7,7 +7,7 @@ interface NavListItem {
 }
 
 const NAV_ITEMS: NavListItem[] = [
-  { label: "Inicio", path: "/" },
+  { label: "Inicio", path: "/home" },
   { label: "Explorar", path: "/explore" },
   { label: "Guardados", path: "/bookmarks" },
   { label: "Mi perfil", path: "/profile" },
