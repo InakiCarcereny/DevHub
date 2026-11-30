@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import { CommentItem } from "@/components/CommentItem";
-import type { ActionResult } from "@/services/comments";
 import type { CreateCommentInput } from "@/schemas/comment";
+import type { ActionResult } from "@/services/api-result";
 import type { CommentThread } from "@/types/comment";
 
 interface CommentListProps {

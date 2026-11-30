@@ -3,8 +3,8 @@ import { useState } from "react";
 
 import { CommentForm } from "@/components/CommentForm";
 import { PostCardAvatar } from "@/components/PostCardAvatar";
-import type { ActionResult } from "@/services/comments";
 import type { CreateCommentInput } from "@/schemas/comment";
+import type { ActionResult } from "@/services/api-result";
 import type { CommentThread } from "@/types/comment";
 import { formatDisplayName } from "@/utils/format-display-name";
 import { formatRelativeTime } from "@/utils/format-relative-time";

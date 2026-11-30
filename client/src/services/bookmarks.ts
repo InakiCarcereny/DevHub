@@ -1,6 +1,5 @@
-import axios from "axios";
 import api from "@/api/client";
-import type { ApiErrorResponse } from "@/types/api";
+import { type ActionResult, extractErrorMessage } from "@/services/api-result";
 import type { BookmarkedPost, BookmarkFilter, BookmarksPage } from "@/types/bookmark";
 
 export interface ListBookmarksParams {
@@ -9,18 +8,6 @@ export interface ListBookmarksParams {
   limit?: number;
   sortBy?: "bookmarkedAt" | "createdAt";
   order?: "asc" | "desc";
-}
-
-interface ActionResult {
-  error?: string;
-  success?: boolean;
-}
-
-function extractErrorMessage(error: unknown, fallback: string): string {
-  if (axios.isAxiosError<ApiErrorResponse>(error) && error.response?.data?.error) {
-    return error.response.data.error;
-  }
-  return fallback;
 }
 
 export async function listBookmarks(params: ListBookmarksParams = {}): Promise<BookmarksPage> {

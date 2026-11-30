@@ -5,8 +5,8 @@ import { type SubmitHandler, useForm } from "react-hook-form";
 
 import { PostCardAvatar } from "@/components/PostCardAvatar";
 import { Textarea } from "@/components/ui/Textarea";
-import type { ActionResult } from "@/services/comments";
 import { type CreateCommentInput, createCommentSchema } from "@/schemas/comment";
+import type { ActionResult } from "@/services/api-result";
 import { useUserStore } from "@/stores/user-store";
 
 interface CommentFormProps {

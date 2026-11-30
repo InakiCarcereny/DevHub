@@ -1,4 +1,5 @@
 import api from "@/api/client";
+import { type ActionResult, extractErrorMessage } from "@/services/api-result";
 import type { CreatePostInput, PaginatedPosts, Post, PostType } from "@/types/post";
 
 export type FeedTab = "for-you" | "following";
@@ -53,30 +54,52 @@ export async function getUserReposts(handle: string): Promise<Post[]> {
   return response.data.data;
 }
 
-export async function createPost(input: CreatePostInput): Promise<Post> {
-  const response = await api.post<Post>("/v1/posts", input);
-
-  return response.data;
+export async function createPost(input: CreatePostInput): Promise<ActionResult> {
+  try {
+    await api.post<Post>("/v1/posts", input);
+    return { success: true };
+  } catch (error) {
+    return { error: extractErrorMessage(error, "No se pudo publicar el post") };
+  }
 }
 
-export async function updatePost(id: string, changes: Partial<CreatePostInput>): Promise<Post> {
-  const response = await api.put<Post>(`/v1/posts/${id}`, changes);
-
-  return response.data;
+export async function updatePost(
+  id: string,
+  changes: Partial<CreatePostInput>,
+): Promise<ActionResult> {
+  try {
+    await api.put<Post>(`/v1/posts/${id}`, changes);
+    return { success: true };
+  } catch (error) {
+    return {
+      error: extractErrorMessage(error, "No se pudo actualizar el post"),
+    };
+  }
 }
 
-export async function deletePost(id: string): Promise<void> {
-  await api.delete(`/v1/posts/${id}`);
+export async function deletePost(id: string): Promise<ActionResult> {
+  try {
+    await api.delete(`/v1/posts/${id}`);
+    return { success: true };
+  } catch (error) {
+    return { error: extractErrorMessage(error, "No se pudo eliminar el post") };
+  }
 }
 
-export async function likePost(id: string): Promise<Post> {
-  const response = await api.post<Post>(`/v1/posts/${id}/like`);
-
-  return response.data;
+export async function likePost(id: string): Promise<ActionResult> {
+  try {
+    await api.post<Post>(`/v1/posts/${id}/like`);
+    return { success: true };
+  } catch (error) {
+    return { error: extractErrorMessage(error, "No se pudo dar like al post") };
+  }
 }
 
-export async function unlikePost(id: string): Promise<Post> {
-  const response = await api.delete<Post>(`/v1/posts/${id}/like`);
-
-  return response.data;
+export async function unlikePost(id: string): Promise<ActionResult> {
+  try {
+    await api.delete<Post>(`/v1/posts/${id}/like`);
+    return { success: true };
+  } catch (error) {
+    return { error: extractErrorMessage(error, "No se pudo quitar el like") };
+  }
 }

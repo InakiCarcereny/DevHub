@@ -1,12 +1,11 @@
 import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
-import { getTrendingTags } from "@/api/tags";
 import { Separator } from "@/components/Separator";
 import { TrendingTagItem } from "@/components/TrendingTagItem";
 import { CardWrapper } from "@/components/ui/CardWrapper";
+import { getTrendingTags } from "@/services/tags";
 import type { TagCardData } from "@/types/tag";
 
 export function TrendingTags(): JSX.Element | null {

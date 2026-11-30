@@ -1,10 +1,10 @@
 import type { JSX } from "react";
 import { useEffect, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
-import { getUserPosts, getUserReposts } from "@/api/posts";
 import { PostList } from "@/components/PostList";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { ProfileTabs } from "@/components/ProfileTabs";
+import { getUserPosts, getUserReposts } from "@/services/posts";
 import { getUserByUsername } from "@/services/users";
 import { useUserStore } from "@/stores/user-store";
 import type { Post } from "@/types/post";

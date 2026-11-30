@@ -1,19 +1,11 @@
-import axios from "axios";
 import api from "@/api/client";
 import type { LoginFormValues, RegisterFormValues } from "@/schemas/auth";
-import type { ApiErrorResponse } from "@/types/api";
+import { extractErrorMessage } from "@/services/api-result";
 import type { AuthUser } from "@/types/auth";
 
 interface AuthResult {
   error?: string;
   user?: AuthUser;
-}
-
-function extractErrorMessage(error: unknown, fallback: string): string {
-  if (axios.isAxiosError<ApiErrorResponse>(error) && error.response?.data?.error) {
-    return error.response.data.error;
-  }
-  return fallback;
 }
 
 export async function login(values: LoginFormValues): Promise<AuthResult> {

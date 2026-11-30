@@ -1,8 +1,6 @@
-import axios from "axios";
-
 import api from "@/api/client";
-import type { ApiErrorResponse } from "@/types/api";
 import type { CreateCommentInput } from "@/schemas/comment";
+import { type ActionResult, extractErrorMessage } from "@/services/api-result";
 import type { CommentsPage, PostComment } from "@/types/comment";
 
 export interface ListCommentsParams {
@@ -12,19 +10,6 @@ export interface ListCommentsParams {
   idPost?: string;
   idParent?: string;
   idUser?: string;
-}
-
-export interface ActionResult {
-  error?: string;
-  success?: boolean;
-}
-
-function extractErrorMessage(error: unknown, fallback: string): string {
-  if (axios.isAxiosError<ApiErrorResponse>(error) && error.response?.data?.error) {
-    return error.response.data.error;
-  }
-
-  return fallback;
 }
 
 export async function listComments(params: ListCommentsParams = {}): Promise<CommentsPage> {

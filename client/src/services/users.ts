@@ -1,22 +1,10 @@
-import axios from "axios";
 import api from "@/api/client";
 import type { EditProfileFormValues } from "@/schemas/profile";
-import type { ApiErrorResponse, ListQueryParams, PaginatedResponse } from "@/types/api";
+import { type ActionResult, extractErrorMessage } from "@/services/api-result";
+import type { ListQueryParams, PaginatedResponse } from "@/types/api";
 import type { ExploreUserCardData } from "@/types/explore";
 import type { FollowListTab } from "@/types/follow";
 import type { UserListItem, UserProfile } from "@/types/user";
-
-interface ActionResult {
-  error?: string;
-  success?: boolean;
-}
-
-function extractErrorMessage(error: unknown, fallback: string): string {
-  if (axios.isAxiosError<ApiErrorResponse>(error) && error.response?.data?.error) {
-    return error.response.data.error;
-  }
-  return fallback;
-}
 
 export async function getUsers(
   params: ListQueryParams = {},

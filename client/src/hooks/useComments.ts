@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-
-import { createComment, listComments, type ActionResult } from "@/services/comments";
 import type { CreateCommentInput } from "@/schemas/comment";
+import type { ActionResult } from "@/services/api-result";
+import { createComment, listComments } from "@/services/comments";
 import type { CommentThread, PostComment } from "@/types/comment";
 import { buildCommentThreads, countThreadComments } from "@/utils/comment-threads";
 

@@ -2,7 +2,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { JSX } from "react";
 import { useState, useTransition } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
-import { createPost } from "@/api/posts";
 import { AttachmentButton } from "@/components/AttachmentButton";
 import { ComposerCodeFields } from "@/components/ComposerCodeFields";
 import { ComposerImagePreview } from "@/components/ComposerImagePreview";
@@ -14,6 +13,7 @@ import { CardWrapper } from "@/components/ui/CardWrapper";
 import { Textarea } from "@/components/ui/Textarea";
 import { useImageUpload } from "@/hooks/useImageUpload";
 import { type CreatePostInput, createPostSchema } from "@/schemas/post";
+import { createPost } from "@/services/posts";
 import { useUserStore } from "@/stores/user-store";
 
 interface ComposerProps {
@@ -75,23 +75,24 @@ export function Composer({ onPublished, showCancel = true }: ComposerProps): JSX
     setServerError(undefined);
 
     startTransition(async () => {
-      try {
-        await createPost({
-          codeFilename: data.codeFilename,
-          codeLanguage: data.codeLanguage,
-          codeSnippet: data.codeSnippet,
-          content: data.content,
-          imageUrl: data.imageUrl,
-          tags: data.tags,
-          title: data.title,
-          type: data.type,
-        });
-        resetComposer();
-        onPublished?.();
-      } catch (error) {
-        const message = error instanceof Error ? error.message : "No se pudo publicar el post";
-        setServerError(message);
+      const result = await createPost({
+        codeFilename: data.codeFilename,
+        codeLanguage: data.codeLanguage,
+        codeSnippet: data.codeSnippet,
+        content: data.content,
+        imageUrl: data.imageUrl,
+        tags: data.tags,
+        title: data.title,
+        type: data.type,
+      });
+
+      if (result.error) {
+        setServerError(result.error);
+        return;
       }
+
+      resetComposer();
+      onPublished?.();
     });
   };
   return (

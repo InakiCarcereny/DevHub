@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-
-import { searchTags, getFollowedTags } from "@/api/tags";
 import { TagFollowButton } from "@/components/TagFollowButton";
 import { CardWrapper } from "@/components/ui/CardWrapper";
+import { getFollowedTags, searchTags } from "@/services/tags";
 import type { TagCardData } from "@/types/tag";
 
 export default function ExploreTags(): JSX.Element {
