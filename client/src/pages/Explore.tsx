@@ -141,7 +141,7 @@ export default function Explore(): JSX.Element {
             <div className="flex justify-end border-[#dfe1e5] border-t p-3">
               <Link
                 className="font-mono text-[#4265b3] text-xs hover:underline"
-                to={`/explore?q=${encodeURIComponent(query)}`}
+                to={`/explore/tags?q=${encodeURIComponent(query)}`}
               >
                 ver más →
               </Link>
@@ -190,7 +190,7 @@ export default function Explore(): JSX.Element {
             <div className="flex justify-end border-[#dfe1e5] border-t p-3">
               <Link
                 className="font-mono text-[#4265b3] text-xs hover:underline"
-                to={`/explore?q=${encodeURIComponent(query)}`}
+                to={`/explore/users?q=${encodeURIComponent(query)}`}
               >
                 ver más →
               </Link>
