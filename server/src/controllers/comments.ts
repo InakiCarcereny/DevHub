@@ -58,6 +58,8 @@ export function listComments(req: Request, res: Response): void {
   const start = (page - 1) * limit;
   const totalPages = Math.max(1, Math.ceil(sorted.length / limit));
 
+  res.set("Cache-Control", "no-store");
+
   res.json({
     data: sorted.slice(start, start + limit),
     meta: { page, limit, total: sorted.length, totalPages },
@@ -95,6 +97,8 @@ export function createComment(req: Request, res: Response): void {
     createdAt: new Date().toISOString(),
     author: authorOf(CURRENT_USER_ID),
   };
+
+  comments.push(created);
 
   res.status(201).json(created);
 }
