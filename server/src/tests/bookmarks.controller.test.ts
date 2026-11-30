@@ -86,20 +86,20 @@ describe("bookmarks controller", () => {
   });
 
   it("devuelve el detalle o 404", () => {
-    expect(run(getBookmark, { params: { idPost: "mock-post-1" } }).statusCode).toBe(200);
+    expect(run(getBookmark, { params: { idPost: "post-2" } }).statusCode).toBe(200);
     expect(run(getBookmark, { params: { idPost: "nope" } }).statusCode).toBe(404);
   });
 
   it("POST responde 201 con el usuario mock y valida idPost", () => {
-    const created = run(createBookmark, { body: { idPost: "mock-post-9" } });
+    const created = run(createBookmark, { body: { idPost: "post-9" } });
 
     expect(created.statusCode).toBe(201);
-    expect(created.body).toMatchObject({ idUser: "mock-user-1", idPost: "mock-post-9" });
+    expect(created.body).toMatchObject({ idUser: "u1", idPost: "post-9" });
     expect(run(createBookmark, { body: {} }).statusCode).toBe(400);
   });
 
   it("DELETE es idempotente", () => {
-    expect(run(deleteBookmark, { params: { idPost: "mock-post-1" } }).statusCode).toBe(204);
+    expect(run(deleteBookmark, { params: { idPost: "post-2" } }).statusCode).toBe(204);
     expect(run(deleteBookmark, { params: { idPost: "nope" } }).statusCode).toBe(204);
   });
 });

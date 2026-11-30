@@ -1,9 +1,8 @@
 import type { Request, Response } from "express";
+import { CURRENT_USER_ID } from "../data/users";
 import { bookmarks } from "../mocks/bookmarks.mock";
 import { createBookmarkSchema } from "../schemas/bookmark";
 import { type BookmarkCounts, type BookmarkedPost, isBookmarkFilter } from "../types/bookmark";
-
-const MOCK_CURRENT_USER_ID = "mock-user-1";
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 100;
@@ -25,6 +24,11 @@ function countByType(items: BookmarkedPost[]): BookmarkCounts {
   return counts;
 }
 
+/**
+ * GET /api/v1/bookmarks?type=all|snippet|article|question&page=&limit=&sortBy=&order=
+ * sortBy admite bookmarkedAt (default) o createdAt. meta.counts trae la cantidad por tipo sin
+ * filtrar, para los contadores de las pestañas.
+ */
 export function listBookmarks(req: Request, res: Response): void {
   const type = typeof req.query.type === "string" ? req.query.type : "all";
 
@@ -62,6 +66,7 @@ export function listBookmarks(req: Request, res: Response): void {
   });
 }
 
+/** GET /api/v1/bookmarks/:idPost */
 export function getBookmark(req: Request, res: Response): void {
   const bookmark = bookmarks.find((item) => item.id === req.params.idPost);
 
@@ -73,6 +78,7 @@ export function getBookmark(req: Request, res: Response): void {
   res.json(bookmark);
 }
 
+/** POST /api/v1/bookmarks: responde 201 sin guardar nada. */
 export function createBookmark(req: Request, res: Response): void {
   const parsed = createBookmarkSchema.safeParse(req.body);
 
@@ -84,12 +90,13 @@ export function createBookmark(req: Request, res: Response): void {
   }
 
   res.status(201).json({
-    idUser: MOCK_CURRENT_USER_ID,
+    idUser: CURRENT_USER_ID,
     idPost: parsed.data.idPost,
     createdAt: new Date().toISOString(),
   });
 }
 
+/** DELETE /api/v1/bookmarks/:idPost: idempotente, responde 204 exista o no. */
 export function deleteBookmark(_req: Request, res: Response): void {
   res.status(204).send();
 }

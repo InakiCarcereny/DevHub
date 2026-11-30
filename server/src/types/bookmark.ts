@@ -1,4 +1,4 @@
-export type PostType = "article" | "question" | "snippet";
+import type { Post } from "./post";
 
 export const BOOKMARK_FILTERS = ["all", "snippet", "article", "question"] as const;
 export type BookmarkFilter = (typeof BOOKMARK_FILTERS)[number];
@@ -9,20 +9,8 @@ export function isBookmarkFilter(value: string): value is BookmarkFilter {
   return (BOOKMARK_FILTERS as readonly string[]).includes(value);
 }
 
-export interface BookmarkedPost {
-  id: string;
-  type: PostType;
-  title: string;
-  content: string;
-  codeFilename: string | null;
-  codeLanguage: string | null;
-  codeSnippet: string | null;
-  imageUrl: string | null;
-  createdAt: string;
-  bookmarkedAt: string;
-  author: { id: string; username: string; avatarUrl: string | null };
-  tags: { id: string; label: string }[];
-  likesCount: number;
-  commentsCount: number;
-  sharesCount: number;
-}
+/**
+ * Post guardado por el usuario: el mismo Post de la API de posts más `bookmarkedAt`
+ * (columna created_at de la tabla bookmarks).
+ */
+export type BookmarkedPost = Post & { bookmarkedAt: string };
