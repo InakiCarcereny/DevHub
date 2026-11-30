@@ -12,7 +12,7 @@ export function NavigationSideBar(): JSX.Element {
     <aside className="sticky top-0 flex flex-col justify-between overflow-y-auto py-6">
       <div className="flex flex-col gap-4">
         <header>
-          <Link className="flex items-center gap-2" to="/">
+          <Link className="flex items-center gap-2" to="/home">
             <GlobeIcon />
 
             <h1 className="font-bold text-lg">DevHub</h1>
