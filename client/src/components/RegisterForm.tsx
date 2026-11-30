@@ -40,7 +40,7 @@ export function RegisterForm(): JSX.Element {
       return;
     }
 
-    setAuthUser(result.user);
+    setAuthUser();
     navigate("/home");
   };
 
