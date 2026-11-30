@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
-import { bookmarksService } from "@/services/bookmarks.service";
+import { listBookmarks } from "@/services/bookmarks";
 import type { BookmarkCounts, BookmarkedPost, BookmarkFilter } from "@/types/bookmark";
 
-// Chico a propósito: con pocos mocks se ve el botón "Cargar más". La app original usaba 20.
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 20;
 
-const EMPTY_COUNTS: BookmarkCounts = { all: 0, snippet: 0, article: 0, question: 0 };
+const EMPTY_COUNTS: BookmarkCounts = {
+  all: 0,
+  snippet: 0,
+  article: 0,
+  question: 0,
+};
 
 interface UseBookmarksResult {
   items: BookmarkedPost[];
@@ -17,10 +21,6 @@ interface UseBookmarksResult {
   loadMore: () => Promise<void>;
 }
 
-/**
- * Lista de guardados con filtro por tipo y paginación "Cargar más".
- * La API del prototipo no persiste nada.
- */
 export function useBookmarks(filter: BookmarkFilter): UseBookmarksResult {
   const [items, setItems] = useState<BookmarkedPost[]>([]);
   const [counts, setCounts] = useState<BookmarkCounts>(EMPTY_COUNTS);
@@ -36,8 +36,7 @@ export function useBookmarks(filter: BookmarkFilter): UseBookmarksResult {
     setIsLoading(true);
     setError(null);
 
-    bookmarksService
-      .list({ type: filter, page: 1, limit: PAGE_SIZE })
+    listBookmarks({ type: filter, page: 1, limit: PAGE_SIZE })
       .then((response) => {
         if (cancelled) return;
 
@@ -65,7 +64,7 @@ export function useBookmarks(filter: BookmarkFilter): UseBookmarksResult {
     setError(null);
 
     try {
-      const response = await bookmarksService.list({
+      const response = await listBookmarks({
         type: filter,
         page: page + 1,
         limit: PAGE_SIZE,

@@ -4,7 +4,7 @@ import {
   deleteBookmark,
   getBookmark,
   listBookmarks,
-} from "../controllers/bookmarks.controller";
+} from "@/controllers/bookmarks";
 
 const router = Router();
 
