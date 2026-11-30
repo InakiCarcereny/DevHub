@@ -1,6 +1,15 @@
 import type { Request, Response } from "express";
 
 import * as postsService from "@/services/posts";
+import type { Post } from "@/types/post";
+
+function getPostType(value: unknown): Post["type"] | undefined {
+  if (value === "article" || value === "question" || value === "snippet") {
+    return value;
+  }
+
+  return undefined;
+}
 
 export function getPosts(req: Request, res: Response): void {
   const page = Number(req.query.page) || 1;
@@ -8,8 +17,20 @@ export function getPosts(req: Request, res: Response): void {
   const sortBy = String(req.query.sortBy) === "likesCount" ? "likesCount" : "createdAt";
   const order = String(req.query.order) === "asc" ? "asc" : "desc";
   const tab = String(req.query.tab) === "following" ? "following" : "for-you";
+  const query = typeof req.query.q === "string" ? req.query.q : undefined;
+  const type = getPostType(req.query.type);
 
-  res.json(postsService.getPosts({ page, limit, sortBy, order, tab }));
+  res.json(
+    postsService.getPosts({
+      page,
+      limit,
+      sortBy,
+      order,
+      tab,
+      query,
+      type,
+    }),
+  );
 }
 
 export function getPostById(req: Request, res: Response): void {
@@ -38,11 +59,17 @@ export function createPost(req: Request, res: Response): void {
     typeof content !== "string" ||
     content.trim() === ""
   ) {
-    res.status(400).json({ message: "title and content are required" });
+    res.status(400).json({
+      message: "title and content are required",
+    });
     return;
   }
 
-  const post = postsService.createPost({ ...req.body, title, content });
+  const post = postsService.createPost({
+    ...req.body,
+    title,
+    content,
+  });
 
   res.status(201).json(post);
 }
@@ -92,9 +119,13 @@ export function removeLike(req: Request, res: Response): void {
 }
 
 export function getPostsByAuthor(req: Request, res: Response): void {
-  res.json({ data: postsService.getUserPosts(req.params.handle) });
+  res.json({
+    data: postsService.getUserPosts(req.params.handle),
+  });
 }
 
 export function getRepostsByAuthor(req: Request, res: Response): void {
-  res.json({ data: postsService.getUserReposts(req.params.handle) });
+  res.json({
+    data: postsService.getUserReposts(req.params.handle),
+  });
 }
