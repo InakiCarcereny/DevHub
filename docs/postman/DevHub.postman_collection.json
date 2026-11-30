@@ -1,0 +1,1141 @@
+{
+  "info": {
+    "_postman_id": "79da5077-2b96-40ca-87e8-ef12d5bcdb2e",
+    "name": "DevHub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50197693",
+    "_collection_link": "https://go.postman.co/collection/50197693-79da5077-2b96-40ca-87e8-ef12d5bcdb2e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Logout user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/auth/logout",
+              "host": ["{{url_backend}}"],
+              "path": ["auth", "logout"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"nuevo@example.com\",\r\n  \"username\": \"nuevo.usuario\",\r\n  \"password\": \"Password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/auth/register",
+              "host": ["{{url_backend}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"inaki.carcereny@devhub.dev\",\r\n  \"password\": \"devhub123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/auth/login",
+              "host": ["{{url_backend}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "Filters and Pagination",
+          "item": [
+            {
+              "name": "List posts with pagination",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/posts?page=1&limit=10",
+                  "host": ["{{url_backend}}"],
+                  "path": ["posts"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Sort posts by date",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/posts?sortBy=createdAt&order=desc",
+                  "host": ["{{url_backend}}"],
+                  "path": ["posts"],
+                  "query": [
+                    {
+                      "key": "sortBy",
+                      "value": "createdAt"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Sort posts by likes",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/posts?sortBy=likesCount&order=desc",
+                  "host": ["{{url_backend}}"],
+                  "path": ["posts"],
+                  "query": [
+                    {
+                      "key": "sortBy",
+                      "value": "likesCount"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List following posts with pagination",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/posts?tab=following&page=1&limit=10",
+                  "host": ["{{url_backend}}"],
+                  "path": ["posts"],
+                  "query": [
+                    {
+                      "key": "tab",
+                      "value": "following"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "All posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts",
+              "host": ["{{url_backend}}"],
+              "path": ["posts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Post by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts/post-1",
+              "host": ["{{url_backend}}"],
+              "path": ["posts", "post-1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Posts by user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts/author/inaki.carcereny",
+              "host": ["{{url_backend}}"],
+              "path": ["posts", "author", "inaki.carcereny"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reposts by user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts/author/inaki.carcereny/reposts",
+              "host": ["{{url_backend}}"],
+              "path": ["posts", "author", "inaki.carcereny", "reposts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List following feed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts?tab=following",
+              "host": ["{{url_backend}}"],
+              "path": ["posts"],
+              "query": [
+                {
+                  "key": "tab",
+                  "value": "following"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts?q=react",
+              "host": ["{{url_backend}}"],
+              "path": ["posts"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "react"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter posts by type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts?type=article",
+              "host": ["{{url_backend}}"],
+              "path": ["posts"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "article"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search and filter posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts?q=react&type=article",
+              "host": ["{{url_backend}}"],
+              "path": ["posts"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "react"
+                },
+                {
+                  "key": "type",
+                  "value": "article"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Post creado desde Postman\",\r\n  \"content\": \"Este es un post de prueba.\",\r\n  \"type\": \"article\",\r\n  \"tags\": [\r\n    \"react\",\r\n    \"typescript\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/posts",
+              "host": ["{{url_backend}}"],
+              "path": ["posts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update post",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Título actualizado\",\r\n  \"content\": \"Contenido actualizado desde Postman.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/posts/post-1",
+              "host": ["{{url_backend}}"],
+              "path": ["posts", "post-1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts/post-1",
+              "host": ["{{url_backend}}"],
+              "path": ["posts", "post-1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Likes",
+      "item": [
+        {
+          "name": "Like post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/posts/post-1/like",
+              "host": ["{{url_backend}}"],
+              "path": ["posts", "post-1", "like"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unlike post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/posts/post-1/like",
+              "host": ["{{url_backend}}"],
+              "path": ["posts", "post-1", "like"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {
+          "name": "Search and Limits",
+          "item": [
+            {
+              "name": "Search tags with limit",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/tags?q=react&limit=20",
+                  "host": ["{{url_backend}}"],
+                  "path": ["tags"],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "react"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "All tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/tags",
+              "host": ["{{url_backend}}"],
+              "path": ["tags"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tag followed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/tags/followed",
+              "host": ["{{url_backend}}"],
+              "path": ["tags", "followed"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tag by name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/tags/react",
+              "host": ["{{url_backend}}"],
+              "path": ["tags", "react"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Tags in posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/tags/react/posts",
+              "host": ["{{url_backend}}"],
+              "path": ["tags", "react", "posts"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "All users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users?page=1&limit=10&sortBy=username&order=asc",
+              "host": ["{{url_backend}}"],
+              "path": ["users"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "username"
+                },
+                {
+                  "key": "order",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actual user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/me",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/u2",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "u2"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Suggested users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/suggested?limit=3",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "suggested"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/search?q=valentin&limit=4",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "valentin"
+                },
+                {
+                  "key": "limit",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit user",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"bio\": \"Desarrollador backend y estudiante de sistemas.\",\r\n  \"location\": \"Córdoba, Argentina\",\r\n  \"website\": \"https://github.com/inaki\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/users/me",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User's followers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/u1/followers",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "u1", "followers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users followed by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/u1/following",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "u1", "following"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users followed by actual user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/me/following",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "me", "following"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Follow user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/u4/follow",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "u4", "follow"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unfollow user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/u4/follow",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "u4", "follow"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove a follower",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/users/me/followers/u2",
+              "host": ["{{url_backend}}"],
+              "path": ["users", "me", "followers", "u2"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "item": [
+        {
+          "name": "Filters and Pagination",
+          "item": [
+            {
+              "name": "List bookmarks with pagination",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/bookmarks?page=1&limit=10",
+                  "host": ["{{url_backend}}"],
+                  "path": ["bookmarks"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List article bookmarks",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/bookmarks?type=article",
+                  "host": ["{{url_backend}}"],
+                  "path": ["bookmarks"],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "article"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List snippet bookmarks",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/bookmarks?type=snippet",
+                  "host": ["{{url_backend}}"],
+                  "path": ["bookmarks"],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "snippet"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List question bookmarks",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/bookmarks?type=question",
+                  "host": ["{{url_backend}}"],
+                  "path": ["bookmarks"],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "question"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Sort bookmarks by date",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/bookmarks?sortBy=bookmarkedAt&order=desc",
+                  "host": ["{{url_backend}}"],
+                  "path": ["bookmarks"],
+                  "query": [
+                    {
+                      "key": "sortBy",
+                      "value": "bookmarkedAt"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "List bookmarks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/bookmarks",
+              "host": ["{{url_backend}}"],
+              "path": ["bookmarks"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get bookmark by post ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/bookmarks/post-2",
+              "host": ["{{url_backend}}"],
+              "path": ["bookmarks", "post-2"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create bookmark",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"idPost\": \"post-2\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/bookmarks",
+              "host": ["{{url_backend}}"],
+              "path": ["bookmarks"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete bookmark",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/bookmarks/post-2",
+              "host": ["{{url_backend}}"],
+              "path": ["bookmarks", "post-2"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Filters and Pagination",
+          "item": [
+            {
+              "name": "List comments by post",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/comments?idPost=post-1",
+                  "host": ["{{url_backend}}"],
+                  "path": ["comments"],
+                  "query": [
+                    {
+                      "key": "idPost",
+                      "value": "post-1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List root comments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/comments?idPost=post-1&idParent=null",
+                  "host": ["{{url_backend}}"],
+                  "path": ["comments"],
+                  "query": [
+                    {
+                      "key": "idPost",
+                      "value": "post-1"
+                    },
+                    {
+                      "key": "idParent",
+                      "value": "null"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List comment replies",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/comments?idParent=comment-1",
+                  "host": ["{{url_backend}}"],
+                  "path": ["comments"],
+                  "query": [
+                    {
+                      "key": "idParent",
+                      "value": "comment-1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List comments by user",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/comments?idUser=u1",
+                  "host": ["{{url_backend}}"],
+                  "path": ["comments"],
+                  "query": [
+                    {
+                      "key": "idUser",
+                      "value": "u1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List comments with pagination",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_backend}}/comments?idPost=post-1&page=1&limit=10&order=asc",
+                  "host": ["{{url_backend}}"],
+                  "path": ["comments"],
+                  "query": [
+                    {
+                      "key": "idPost",
+                      "value": "post-1"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "order",
+                      "value": "asc"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Get comment by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/comments/comment-1",
+              "host": ["{{url_backend}}"],
+              "path": ["comments", "comment-1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"idPost\": \"post-1\",\r\n  \"content\": \"Comentario de prueba\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/comments",
+              "host": ["{{url_backend}}"],
+              "path": ["comments"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create comment reply",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"idPost\": \"post-1\",\r\n  \"idParent\": \"comment-1\",\r\n  \"content\": \"Respuesta de prueba\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/comments",
+              "host": ["{{url_backend}}"],
+              "path": ["comments"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Replace comment",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"content\": \"Comentario reemplazado\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/comments/comment-1",
+              "host": ["{{url_backend}}"],
+              "path": ["comments", "comment-1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update comment",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"content\": \"Comentario actualizado\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_backend}}/comments/comment-1",
+              "host": ["{{url_backend}}"],
+              "path": ["comments", "comment-1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete comment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_backend}}/comments/comment-1",
+              "host": ["{{url_backend}}"],
+              "path": ["comments", "comment-1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_backend",
+      "value": "http://localhost:3000/api/v1"
+    }
+  ]
+}
