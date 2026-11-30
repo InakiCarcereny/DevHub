@@ -10,7 +10,7 @@ export default function GuestRoute({ children }: GuestRouteProps): JSX.Element {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   if (isAuthenticated) {
-    return <Navigate replace to="/" />;
+    return <Navigate replace to="/home" />;
   }
 
   return <>{children}</>;

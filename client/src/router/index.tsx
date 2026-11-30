@@ -7,6 +7,7 @@ import Bookmarks from "@/pages/Bookmarks";
 import Explore from "@/pages/Explore";
 import FollowList from "@/pages/FollowList";
 import Home from "@/pages/Home";
+import Landing from "@/pages/Landing";
 import PostDetail from "@/pages/PostDetail";
 import Profile from "@/pages/Profile";
 import TagPage from "@/pages/TagPage";
@@ -15,6 +16,7 @@ import GuestRoute from "@/router/GuestRoute";
 import ProtectedRoute from "@/router/ProtectedRoute";
 
 export const router = createBrowserRouter([
+  { path: "/", element: <Landing /> },
   {
     element: (
       <GuestRoute>
@@ -33,7 +35,7 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { path: "/", element: <Home /> },
+      { path: "/home", element: <Home /> },
       { path: "/explore", element: <Explore /> },
       { path: "/bookmarks", element: <Bookmarks /> },
       { path: "/profile", element: <Profile /> },
