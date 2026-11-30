@@ -1,24 +1,19 @@
 import type { JSX } from "react";
 import { useState } from "react";
-import { CommentAvatar } from "@/components/CommentAvatar";
+
 import { CommentForm } from "@/components/CommentForm";
+import { PostCardAvatar } from "@/components/PostCardAvatar";
 import type { ActionResult } from "@/services/comments";
 import type { CreateCommentInput } from "@/schemas/comment";
 import type { CommentThread } from "@/types/comment";
+import { formatDisplayName } from "@/utils/format-display-name";
+import { formatRelativeTime } from "@/utils/format-relative-time";
 
 interface CommentItemProps {
   comment: CommentThread;
   idPost: string;
   onSubmit: (input: CreateCommentInput) => Promise<ActionResult>;
   isReply?: boolean;
-}
-
-function formatDate(isoDate: string): string {
-  return new Date(isoDate).toLocaleDateString("es-AR", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
 }
 
 export function CommentItem({
@@ -33,28 +28,34 @@ export function CommentItem({
     <li
       className={
         isReply
-          ? "flex flex-col gap-2 border-l border-[#dfe1e5] pl-4"
+          ? "flex flex-col gap-2 border-[#dfe1e5] border-l pl-4"
           : "flex flex-col gap-3 rounded-lg border border-[#dfe1e5] p-4"
       }
     >
       <div className="flex items-start gap-3">
-        <CommentAvatar avatarUrl={comment.author.avatarUrl} username={comment.author.username} />
+        <PostCardAvatar avatarUrl={comment.author.avatarUrl} username={comment.author.username} />
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-1">
-            <span className="text-[13px] font-bold text-[#171b22]">@{comment.author.username}</span>
+            <span className="font-bold text-[#171b22] text-[13px]">
+              {formatDisplayName(comment.author.username)}
+            </span>
 
-            <span className="text-[12px] font-light text-[#7e8288]">
-              · {formatDate(comment.createdAt)}
+            <span className="font-light text-[#7e8287] text-[12px]">
+              @{comment.author.username}
+            </span>
+
+            <span className="font-light text-[#7e8287] text-[12px]">
+              · {formatRelativeTime(comment.createdAt)}
             </span>
           </div>
 
-          <p className="font-sans text-[13px] leading-relaxed whitespace-pre-wrap text-[#494d56]">
+          <p className="whitespace-pre-wrap font-sans text-[#494d56] text-[13px] leading-relaxed">
             {comment.content}
           </p>
 
           <button
-            className="w-fit cursor-pointer text-[12px] font-medium text-[#7e8288] transition-colors hover:text-[#171b22]"
+            className="w-fit cursor-pointer font-medium text-[#7e8287] text-[12px] transition-colors hover:text-[#171b22]"
             onClick={() => setReplying((previous) => !previous)}
             type="button"
           >
