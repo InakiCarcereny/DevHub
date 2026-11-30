@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { bookmarks } from "@/data/bookmarks";
-import { CURRENT_USER_ID } from "@/data/users";
+import { mockPosts } from "@/data/posts";
 import { createBookmarkSchema } from "@/schemas/bookmark";
 import { type BookmarkCounts, type BookmarkedPost, isBookmarkFilter } from "@/types/bookmark";
 import { DEFAULT_LIMIT, MAX_LIMIT, toPositiveInt } from "@/utils/pagination";
@@ -20,6 +20,18 @@ function countByType(items: BookmarkedPost[]): BookmarkCounts {
   }
 
   return counts;
+}
+
+function setPostBookmarked(idPost: string, bookmarked: boolean): void {
+  const post = mockPosts.find((item) => item.id === idPost);
+
+  if (!post) return;
+
+  post.viewer = {
+    liked: post.viewer?.liked ?? false,
+    reposted: post.viewer?.reposted ?? false,
+    bookmarked,
+  };
 }
 
 export function listBookmarks(req: Request, res: Response): void {
@@ -77,13 +89,49 @@ export function createBookmark(req: Request, res: Response): void {
     return;
   }
 
-  res.status(201).json({
-    idUser: CURRENT_USER_ID,
-    idPost: parsed.data.idPost,
-    createdAt: new Date().toISOString(),
-  });
+  const { idPost } = parsed.data;
+
+  const existing = bookmarks.find((item) => item.id === idPost);
+
+  if (existing) {
+    res.status(201).json(existing);
+    return;
+  }
+
+  const post = mockPosts.find((item) => item.id === idPost);
+
+  if (!post) {
+    res.status(404).json({ error: "Post no encontrado" });
+    return;
+  }
+
+  setPostBookmarked(idPost, true);
+
+  const bookmarked: BookmarkedPost = {
+    ...post,
+    viewer: {
+      liked: post.viewer?.liked ?? false,
+      reposted: post.viewer?.reposted ?? false,
+      bookmarked: true,
+    },
+    bookmarkedAt: new Date().toISOString(),
+  };
+
+  bookmarks.unshift(bookmarked);
+
+  res.status(201).json(bookmarked);
 }
 
-export function deleteBookmark(_req: Request, res: Response): void {
+export function deleteBookmark(req: Request, res: Response): void {
+  const index = bookmarks.findIndex((item) => item.id === req.params.idPost);
+
+  if (index === -1) {
+    res.status(404).json({ error: "Bookmark no encontrado" });
+    return;
+  }
+
+  bookmarks.splice(index, 1);
+  setPostBookmarked(req.params.idPost, false);
+
   res.status(204).send();
 }
