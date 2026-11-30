@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import type { ZodError, ZodTypeAny } from "zod";
-
-import { CURRENT_USER_ID } from "@/data/users";
 import { authorOf, comments } from "@/data/comments";
+import { CURRENT_USER_ID } from "@/data/users";
 import {
   createCommentSchema,
   type UpdateCommentInput,
@@ -21,11 +20,11 @@ function toPositiveInt(value: unknown, fallback: number): number {
 }
 
 function sendValidationError(res: Response, error: ZodError): void {
-  res.status(400).json({ message: "Datos inválidos", errors: error.flatten().fieldErrors });
+  res.status(400).json({ error: error.issues[0]?.message ?? "Datos inválidos" });
 }
 
 function sendNotFound(res: Response): void {
-  res.status(404).json({ message: "Comentario no encontrado" });
+  res.status(404).json({ error: "Comentario no encontrado" });
 }
 
 export function listComments(req: Request, res: Response): void {
