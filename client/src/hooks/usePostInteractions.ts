@@ -1,6 +1,7 @@
 import { useEffect, useState, useTransition } from "react";
 
 import { likePost, unlikePost } from "@/api/posts";
+import { bookmarksService } from "@/services/bookmarks.service";
 
 export interface PostInteractionsState {
   bookmarked: boolean;
@@ -41,6 +42,26 @@ const toggleLikeAction = async ({
     const post = liked ? await unlikePost(idPost) : await likePost(idPost);
 
     return { post };
+  } catch (error) {
+    return { error };
+  }
+};
+
+const toggleBookmarkAction = async ({
+  idPost,
+  bookmarked,
+}: {
+  idPost: string;
+  bookmarked: boolean;
+}): Promise<ToggleResult> => {
+  try {
+    if (bookmarked) {
+      await bookmarksService.remove(idPost);
+    } else {
+      await bookmarksService.add(idPost);
+    }
+
+    return { success: true };
   } catch (error) {
     return { error };
   }
@@ -118,10 +139,16 @@ export function usePostInteractions({
   };
 
   const toggleBookmark = (): void => {
-    runToggle(isBookmarkPending, startBookmarkTransition, noopAction, (current) => ({
-      ...current,
-      bookmarked: !current.bookmarked,
-    }));
+    runToggle(
+      isBookmarkPending,
+      startBookmarkTransition,
+      (input: { idPost: string }): Promise<ToggleResult> =>
+        toggleBookmarkAction({ ...input, bookmarked: state.bookmarked }),
+      (current) => ({
+        ...current,
+        bookmarked: !current.bookmarked,
+      }),
+    );
   };
 
   return {

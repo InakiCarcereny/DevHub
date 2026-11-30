@@ -14,7 +14,7 @@ const EMPTY_MESSAGES: Record<BookmarkFilter, string> = {
 
 export default function Bookmarks(): JSX.Element {
   const [filter, setFilter] = useState<BookmarkFilter>("all");
-  const { items, counts, isLoading, isLoadingMore, error, hasMore, loadMore, removeBookmark } =
+  const { items, counts, isLoading, isLoadingMore, error, hasMore, loadMore } =
     useBookmarks(filter);
 
   return (
@@ -38,7 +38,6 @@ export default function Bookmarks(): JSX.Element {
           hasMore={hasMore}
           isLoadingMore={isLoadingMore}
           onLoadMore={loadMore}
-          onRemove={removeBookmark}
           posts={items}
         />
       )}

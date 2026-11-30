@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { BookmarkCard } from "@/components/BookmarkCard";
+import { PostCard } from "@/components/PostCard";
 import type { BookmarkedPost } from "@/types/bookmark";
 
 interface BookmarksFeedProps {
@@ -9,7 +9,6 @@ interface BookmarksFeedProps {
   hasMore: boolean;
   isLoadingMore: boolean;
   onLoadMore: () => void;
-  onRemove: (idPost: string) => void;
 }
 
 export function BookmarksFeed({
@@ -19,7 +18,6 @@ export function BookmarksFeed({
   hasMore,
   isLoadingMore,
   onLoadMore,
-  onRemove,
 }: BookmarksFeedProps): JSX.Element {
   if (posts.length === 0) {
     return (
@@ -30,7 +28,7 @@ export function BookmarksFeed({
   return (
     <div className="flex flex-col gap-4">
       {posts.map((post) => (
-        <BookmarkCard key={post.id} onRemove={onRemove} post={post} />
+        <PostCard key={post.id} post={post} />
       ))}
 
       {error && (

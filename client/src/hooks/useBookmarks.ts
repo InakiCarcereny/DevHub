@@ -15,13 +15,11 @@ interface UseBookmarksResult {
   error: string | null;
   hasMore: boolean;
   loadMore: () => Promise<void>;
-  removeBookmark: (idPost: string) => Promise<void>;
 }
 
 /**
  * Lista de guardados con filtro por tipo y paginación "Cargar más".
- * La API del prototipo no persiste, así que al quitar un guardado solo se actualiza el estado
- * local.
+ * La API del prototipo no persiste nada.
  */
 export function useBookmarks(filter: BookmarkFilter): UseBookmarksResult {
   const [items, setItems] = useState<BookmarkedPost[]>([]);
@@ -83,30 +81,6 @@ export function useBookmarks(filter: BookmarkFilter): UseBookmarksResult {
     }
   }, [filter, isLoadingMore, page, totalPages]);
 
-  const removeBookmark = useCallback(
-    async (idPost: string): Promise<void> => {
-      const target = items.find((item) => item.id === idPost);
-      if (!target) return;
-
-      setError(null);
-
-      try {
-        await bookmarksService.remove(idPost);
-      } catch {
-        setError("No se pudo quitar el guardado");
-        return;
-      }
-
-      setItems((current) => current.filter((item) => item.id !== idPost));
-      setCounts((current) => ({
-        ...current,
-        all: current.all - 1,
-        [target.type]: current[target.type] - 1,
-      }));
-    },
-    [items],
-  );
-
   return {
     items,
     counts,
@@ -115,6 +89,5 @@ export function useBookmarks(filter: BookmarkFilter): UseBookmarksResult {
     error,
     hasMore: page < totalPages,
     loadMore,
-    removeBookmark,
   };
 }
