@@ -37,7 +37,7 @@ export function LoginForm(): JSX.Element {
       return;
     }
 
-    setAuthUser(result.user);
+    setAuthUser();
     navigate("/home");
   };
 
