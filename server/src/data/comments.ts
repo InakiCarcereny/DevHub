@@ -1,7 +1,6 @@
-import { mockUsers } from "../data/users";
-import type { Comment, CommentAuthor } from "../types/comment";
+import { mockUsers } from "@/data/users";
+import type { Comment, CommentAuthor } from "@/types/comment";
 
-/** Arma el autor de un comentario a partir de los usuarios mock (data/users.ts). */
 export function authorOf(userId: string): CommentAuthor {
   const user = mockUsers.find((item) => item.id === userId);
 

@@ -6,7 +6,7 @@ import {
   listComments,
   patchComment,
   replaceComment,
-} from "../controllers/comments.controller";
+} from "@/controllers/comments";
 
 const router = Router();
 

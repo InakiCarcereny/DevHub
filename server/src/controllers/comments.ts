@@ -1,14 +1,15 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import type { ZodError, ZodTypeAny } from "zod";
-import { CURRENT_USER_ID } from "../data/users";
-import { authorOf, comments } from "../mocks/comments.mock";
+
+import { CURRENT_USER_ID } from "@/data/users";
+import { authorOf, comments } from "@/data/comments";
 import {
   createCommentSchema,
   type UpdateCommentInput,
   updateCommentSchema,
-} from "../schemas/comment";
-import type { Comment } from "../types/comment";
+} from "@/schemas/comment";
+import type { Comment } from "@/types/comment";
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 100;
@@ -57,6 +58,8 @@ export function listComments(req: Request, res: Response): void {
   const start = (page - 1) * limit;
   const totalPages = Math.max(1, Math.ceil(sorted.length / limit));
 
+  res.set("Cache-Control", "no-store");
+
   res.json({
     data: sorted.slice(start, start + limit),
     meta: { page, limit, total: sorted.length, totalPages },
@@ -94,6 +97,8 @@ export function createComment(req: Request, res: Response): void {
     createdAt: new Date().toISOString(),
     author: authorOf(CURRENT_USER_ID),
   };
+
+  comments.push(created);
 
   res.status(201).json(created);
 }

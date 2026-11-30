@@ -1,28 +1,20 @@
-import { isAxiosError } from "axios";
 import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { createComment, listComments, type ActionResult } from "@/services/comments";
 import type { CreateCommentInput } from "@/schemas/comment";
-import { commentsService } from "@/services/comments.service";
 import type { CommentThread, PostComment } from "@/types/comment";
 import { buildCommentThreads, countThreadComments } from "@/utils/comment-threads";
 
 const PAGE_SIZE = 100;
-const SUBMIT_ERROR = "No se pudo publicar el comentario";
 
-interface ApiErrorBody {
-  message?: string;
-  errors?: Record<string, string[]>;
-}
-
-export type SubmitCommentResult =
-  | { ok: true }
-  | { ok: false; message: string; fieldErrors?: Record<string, string[]> };
+const LOAD_ERROR = "No se pudieron cargar los comentarios";
 
 interface UseCommentsResult {
   threads: CommentThread[];
   total: number;
   isLoading: boolean;
   error: string | null;
-  addComment: (input: CreateCommentInput) => Promise<SubmitCommentResult>;
+  addComment: (input: CreateCommentInput) => Promise<ActionResult>;
 }
 
 export function useComments(idPost: string): UseCommentsResult {
@@ -30,52 +22,63 @@ export function useComments(idPost: string): UseCommentsResult {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-
+  const loadComments = useCallback(async (): Promise<void> => {
     setIsLoading(true);
     setError(null);
 
-    commentsService
-      .list({ idPost, limit: PAGE_SIZE, sortBy: "createdAt", order: "asc" })
-      .then((response) => {
-        if (!cancelled) setComments(response.data);
-      })
-      .catch(() => {
-        if (!cancelled) setError("No se pudieron cargar los comentarios");
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
+    try {
+      const response = await listComments({
+        idPost,
+        limit: PAGE_SIZE,
+        order: "asc",
       });
 
-    return (): void => {
-      cancelled = true;
-    };
+      setComments(response.data);
+    } catch {
+      setError(LOAD_ERROR);
+    } finally {
+      setIsLoading(false);
+    }
   }, [idPost]);
 
+  useEffect(() => {
+    void loadComments();
+  }, [loadComments]);
+
   const addComment = useCallback(
-    async (input: CreateCommentInput): Promise<SubmitCommentResult> => {
-      try {
-        const created = await commentsService.create(input);
+    async (input: CreateCommentInput): Promise<ActionResult> => {
+      const result = await createComment(input);
 
-        setComments((current) => [...current, created]);
-
-        return { ok: true };
-      } catch (err) {
-        if (isAxiosError<ApiErrorBody>(err)) {
-          const body = err.response?.data;
-
-          return { ok: false, message: body?.message ?? SUBMIT_ERROR, fieldErrors: body?.errors };
-        }
-
-        return { ok: false, message: SUBMIT_ERROR };
+      if (result.error) {
+        return result;
       }
+
+      try {
+        const response = await listComments({
+          idPost,
+          limit: PAGE_SIZE,
+          order: "asc",
+        });
+
+        setComments(response.data);
+      } catch {
+        return { error: LOAD_ERROR };
+      }
+
+      return { success: true };
     },
-    [],
+    [idPost],
   );
 
   const threads = useMemo(() => buildCommentThreads(comments), [comments]);
+
   const total = useMemo(() => countThreadComments(threads), [threads]);
 
-  return { threads, total, isLoading, error, addComment };
+  return {
+    threads,
+    total,
+    isLoading,
+    error,
+    addComment,
+  };
 }

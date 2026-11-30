@@ -2,7 +2,7 @@ import { Router } from "express";
 
 import authRouter from "@/routes/auth";
 import bookmarksRoutes from "@/routes/bookmarks";
-import commentsRoutes from "@/routes/comments.routes";
+import commentsRoutes from "@/routes/comments";
 import postsRouter from "@/routes/posts";
 import tagsRouter from "@/routes/tags";
 import usersRoutes from "@/routes/users";
