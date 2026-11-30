@@ -5,19 +5,33 @@ import * as tagsService from "@/services/tags";
 
 export function getTrendingTags(req: Request, res: Response): void {
   const limit = Number(req.query.limit) || 5;
+  const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
 
-  res.json({ data: tagsService.getTrendingTags(limit) });
+  if (query.length > 0) {
+    res.json({
+      data: tagsService.searchTags(query, limit),
+    });
+    return;
+  }
+
+  res.json({
+    data: tagsService.getTrendingTags(limit),
+  });
 }
 
 export function getFollowedTags(_req: Request, res: Response): void {
-  res.json({ data: tagsService.getFollowedTags() });
+  res.json({
+    data: tagsService.getFollowedTags(),
+  });
 }
 
 export function getTagCard(req: Request, res: Response): void {
   const tag = tagsService.getTagCardByLabel(req.params.tag);
 
   if (!tag) {
-    res.status(404).json({ message: "Tag not found" });
+    res.status(404).json({
+      message: "Tag not found",
+    });
     return;
   }
 
@@ -25,5 +39,9 @@ export function getTagCard(req: Request, res: Response): void {
 }
 
 export function getPostsByTag(req: Request, res: Response): void {
-  res.json({ data: postsService.getPostsByTag(req.params.tag) });
+  const posts = postsService.getPostsByTag(req.params.tag);
+
+  res.json({
+    data: posts,
+  });
 }
