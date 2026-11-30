@@ -60,7 +60,7 @@ export default function PostDetail(): JSX.Element {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link className="flex items-center gap-2 text-[#7e8288] text-sm hover:text-black" to="/">
+      <Link className="flex items-center gap-2 text-[#7e8288] text-sm hover:text-black" to="/home">
         <ArrowLeft size={16} />
         volver al feed
       </Link>
