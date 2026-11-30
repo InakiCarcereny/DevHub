@@ -9,6 +9,17 @@ export async function getTrendingTags(limit = 5): Promise<TagCardData[]> {
   return response.data.data;
 }
 
+export async function searchTags(query: string, limit = 4): Promise<TagCardData[]> {
+  const response = await api.get<{ data: TagCardData[] }>("/v1/tags", {
+    params: {
+      q: query,
+      limit,
+    },
+  });
+
+  return response.data.data;
+}
+
 export async function getFollowedTags(): Promise<TagCardData[]> {
   const response = await api.get<{ data: TagCardData[] }>("/v1/tags/followed");
 
