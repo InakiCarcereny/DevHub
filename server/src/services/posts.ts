@@ -38,12 +38,41 @@ function getFollowingPosts(): Post[] {
   return mockPosts.filter((post) => followedUsernames.has(post.author.username));
 }
 
+function filterPosts(posts: Post[], query?: string, type?: Post["type"]): Post[] {
+  const normalizedQuery = query?.trim().toLowerCase();
+
+  return posts.filter((post) => {
+    const matchesType = type === undefined || post.type === type;
+
+    if (!matchesType) {
+      return false;
+    }
+
+    if (!normalizedQuery) {
+      return true;
+    }
+
+    const searchableContent = [
+      post.title,
+      post.content,
+      post.author.username,
+      ...post.tags.map((tag) => tag.label),
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return searchableContent.includes(normalizedQuery);
+  });
+}
+
 export function getPosts(options: {
   page?: number;
   limit?: number;
   sortBy?: "createdAt" | "likesCount";
   order?: "asc" | "desc";
   tab?: FeedTab;
+  query?: string;
+  type?: Post["type"];
 }): PaginatedPosts {
   const page = Math.max(1, options.page ?? 1);
   const limit = Math.max(1, options.limit ?? 10);
@@ -52,7 +81,9 @@ export function getPosts(options: {
 
   const source = options.tab === "following" ? getFollowingPosts() : mockPosts;
 
-  const sorted = [...source].sort((a, b) => {
+  const filtered = filterPosts(source, options.query, options.type);
+
+  const sorted = [...filtered].sort((a, b) => {
     const result =
       sortBy === "likesCount"
         ? a.likesCount - b.likesCount
@@ -67,7 +98,7 @@ export function getPosts(options: {
     data: sorted.slice(start, start + limit),
     page,
     limit,
-    total: source.length,
+    total: filtered.length,
   };
 }
 
@@ -109,10 +140,17 @@ export function createPost(input: CreatePostInput): Post {
     isOwnPost: true,
     likesCount: 0,
     sharesCount: 0,
-    tags: (input.tags ?? []).map((label) => ({ id: `tag-${label}`, label })),
+    tags: (input.tags ?? []).map((label) => ({
+      id: `tag-${label}`,
+      label,
+    })),
     title: input.title,
     type: input.type ?? "snippet",
-    viewer: { bookmarked: false, liked: false, reposted: false },
+    viewer: {
+      bookmarked: false,
+      liked: false,
+      reposted: false,
+    },
   };
 
   mockPosts.unshift(post);
@@ -132,7 +170,7 @@ export function updatePost(
 
   for (const [key, value] of Object.entries(changes)) {
     if (value !== undefined) {
-      // @ts-expect-error las claves vienen validadas por Pick<Post, UpdatableFields>
+      // @ts-expect-error Keys are restricted by UpdatableFields.
       post[key] = value;
     }
   }
@@ -160,7 +198,10 @@ export function addLike(id: string): Post | undefined {
   }
 
   post.likesCount += 1;
-  post.viewer = { ...post.viewer, liked: true } as Post["viewer"];
+  post.viewer = {
+    ...post.viewer,
+    liked: true,
+  } as Post["viewer"];
 
   return post;
 }
@@ -173,7 +214,10 @@ export function removeLike(id: string): Post | undefined {
   }
 
   post.likesCount -= 1;
-  post.viewer = { ...post.viewer, liked: false } as Post["viewer"];
+  post.viewer = {
+    ...post.viewer,
+    liked: false,
+  } as Post["viewer"];
 
   return post;
 }
