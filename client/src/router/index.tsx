@@ -8,6 +8,7 @@ import Explore from "@/pages/Explore";
 import FollowList from "@/pages/FollowList";
 import Home from "@/pages/Home";
 import Landing from "@/pages/Landing";
+import PostComments from "@/pages/PostComments";
 import PostDetail from "@/pages/PostDetail";
 import Profile from "@/pages/Profile";
 import TagPage from "@/pages/TagPage";
@@ -42,6 +43,7 @@ export const router = createBrowserRouter([
       { path: "/explore/users", element: <ExploreUsers /> },
       { path: "/explore/tags", element: <ExploreTags /> },
       { path: "/bookmarks", element: <Bookmarks /> },
+      { path: "/posts/:id/comments", element: <PostComments /> },
       { path: "/profile", element: <Profile /> },
       { path: "/profile/:tab", element: <FollowList /> },
       { path: "/users/:handle", element: <UserProfile /> },

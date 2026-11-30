@@ -4,6 +4,7 @@ import type { JSX } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { getPostById } from "@/api/posts";
+import { CommentsSection } from "@/components/CommentsSection";
 import { PostCard } from "@/components/PostCard";
 import { CardWrapper } from "@/components/ui/CardWrapper";
 import type { Post } from "@/types/post";
@@ -73,7 +74,7 @@ export default function PostDetail(): JSX.Element {
         </h2>
 
         <p className="font-light text-[#7e8288] text-sm">
-          Los comentarios se integran con la feature de comentarios.
+          <CommentsSection idPost={post.id} />
         </p>
       </CardWrapper>
     </div>
