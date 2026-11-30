@@ -2,14 +2,14 @@ import type { JSX } from "react";
 import { useState } from "react";
 import { CommentAvatar } from "@/components/CommentAvatar";
 import { CommentForm } from "@/components/CommentForm";
-import type { SubmitCommentResult } from "@/hooks/useComments";
+import type { ActionResult } from "@/services/comments";
 import type { CreateCommentInput } from "@/schemas/comment";
 import type { CommentThread } from "@/types/comment";
 
 interface CommentItemProps {
   comment: CommentThread;
   idPost: string;
-  onSubmit: (input: CreateCommentInput) => Promise<SubmitCommentResult>;
+  onSubmit: (input: CreateCommentInput) => Promise<ActionResult>;
   isReply?: boolean;
 }
 

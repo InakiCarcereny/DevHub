@@ -2,14 +2,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { JSX } from "react";
 import { useState } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
+
 import { CommentAvatar } from "@/components/CommentAvatar";
-import type { SubmitCommentResult } from "@/hooks/useComments";
+import type { ActionResult } from "@/services/comments";
 import { type CreateCommentInput, createCommentSchema } from "@/schemas/comment";
 
 interface CommentFormProps {
   idPost: string;
   idParent?: string;
-  onSubmit: (input: CreateCommentInput) => Promise<SubmitCommentResult>;
+  onSubmit: (input: CreateCommentInput) => Promise<ActionResult>;
   onDone?: () => void;
 }
 
@@ -21,35 +22,31 @@ export function CommentForm({ idPost, idParent, onSubmit, onDone }: CommentFormP
     handleSubmit,
     register,
     reset,
-    setError,
   } = useForm<CreateCommentInput>({
-    defaultValues: { content: "", idParent, idPost },
+    defaultValues: {
+      content: "",
+      idParent,
+      idPost,
+    },
     resolver: zodResolver(createCommentSchema),
   });
 
-  const submit: SubmitHandler<CreateCommentInput> = async (data) => {
+  const submit: SubmitHandler<CreateCommentInput> = async (data): Promise<void> => {
     setServerError(undefined);
 
     const result = await onSubmit(data);
 
-    if ("message" in result) {
-      const fieldErrors = Object.entries<string[]>(result.fieldErrors ?? {});
-
-      if (fieldErrors.length === 0) {
-        setServerError(result.message);
-        return;
-      }
-
-      for (const [field, messages] of fieldErrors) {
-        if (messages.length > 0) {
-          setError(field as keyof CreateCommentInput, { message: messages[0] });
-        }
-      }
-
+    if (result.error) {
+      setServerError(result.error);
       return;
     }
 
-    reset({ content: "", idParent, idPost });
+    reset({
+      content: "",
+      idParent,
+      idPost,
+    });
+
     onDone?.();
   };
 
