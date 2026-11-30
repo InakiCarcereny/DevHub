@@ -24,6 +24,10 @@ export interface CreatePostInput {
 
 export type FeedTab = "for-you" | "following";
 
+function getCurrentUser() {
+  return mockUsers.find((user) => user.id === CURRENT_USER_ID);
+}
+
 function getFollowingPosts(): Post[] {
   const followedIds = new Set(
     mockFollows
@@ -126,9 +130,13 @@ export function getUserReposts(handle: string): Post[] {
 
 export function createPost(input: CreatePostInput): Post {
   const now = new Date().toISOString();
+  const currentUser = getCurrentUser();
 
   const post: Post = {
-    author: { avatarUrl: null, username: "inaki.carcereny" },
+    author: {
+      avatarUrl: currentUser?.avatarUrl ?? null,
+      username: currentUser?.username ?? "user",
+    },
     codeFilename: input.codeFilename ?? null,
     codeLanguage: input.codeLanguage ?? null,
     codeSnippet: input.codeSnippet ?? null,
