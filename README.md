@@ -19,13 +19,15 @@
 
 Iñaki Carcereny · Valentín De Pascale · Joaquín Marcilese
 
+[Tablero de Jira](https://inakicarcerenydev.atlassian.net/jira/software/projects/KAN/boards/1?filter=&groupBy=none)
+
 </div>
 
 ---
 
 ## Descripción
 
-**DevHub** es una red social para desarrolladores. Cada usuario cuenta con un perfil integrado con la API de GitHub, donde se muestran sus repositorios y los lenguajes de programación que más utiliza. Además, permite crear publicaciones, incluyendo posts de código con syntax highlighting.
+**DevHub** es una red social para desarrolladores. Permite crear publicaciones (incluyendo posts de código con syntax highlighting), comentar, dar like, guardar posts, seguir usuarios y explorar por tags. La integración de perfil con la API de GitHub (repositorios, lenguajes más usados) está contemplada pero todavía no implementada, hoy el botón de "Iniciar con GitHub" es solo UI.
 
 El proyecto es un **monorepo** con dos paquetes independientes:
 
@@ -44,22 +46,26 @@ DevHub/
 ├── .husky/                # Git hooks (pre-commit, commit-msg, etc.)
 ├── .vscode/               # Configuración del editor para el equipo
 ├── docs/                  # Documentación técnica (ver docs/README.md para el índice)
+│   ├── README.md          # Índice de la documentación
 │   ├── architecture.md    # Arquitectura, capas y diagramas de flujo
 │   ├── api.md             # Qué endpoints existen y link a la colección de Postman
+│   ├── assets/            # Imágenes referenciadas desde la documentación
 │   └── testing/           # Convención para documentar casos de test
 ├── client/                # SPA de React + Vite
+│   ├── .storybook/         # Configuración de Storybook
 │   ├── public/             # Assets estáticos (favicon, OG image, manifest)
 │   └── src/
 │       ├── api/            # Cliente de Axios
+│       ├── assets/         # Imágenes y estáticos usados por componentes
 │       ├── components/     # Componentes de React reutilizables
 │       ├── hooks/          # Custom hooks
 │       ├── layouts/        # Layouts compartidos (MainLayout, sidebars)
+│       ├── lib/            # Reservado (placeholder, sin uso todavía)
 │       ├── pages/          # Páginas/vistas
 │       ├── router/         # Definición de rutas (react-router-dom)
 │       ├── schemas/        # Esquemas de validación (Zod)
 │       ├── services/       # Funciones que llaman a la API
 │       ├── stores/         # Estado global (Zustand)
-│       ├── test/           # Setup de Vitest
 │       ├── types/          # Tipos de TypeScript
 │       └── utils/          # Funciones utilitarias
 ├── server/                 # API REST en Express
@@ -72,7 +78,7 @@ DevHub/
 │       ├── models/          # Modelos de Sequelize
 │       ├── routes/          # Definición de rutas
 │       ├── schemas/         # Esquemas de validación (Zod)
-│       ├── services/        # Lógica de integración externa
+│       ├── services/        # Lógica de negocio por recurso (auth, posts, tags), separada de los controllers
 │       ├── tests/           # Tests del server
 │       ├── types/           # Tipos de TypeScript
 │       └── utils/           # Funciones utilitarias
@@ -80,6 +86,7 @@ DevHub/
 ├── .editorconfig
 ├── .gitignore
 ├── .nvmrc
+├── .prettierignore
 ├── .prettierrc.json
 ├── commitlint.config.cjs  # Reglas para mensajes de commit
 ├── docker-compose.yml     # Orquestación de contenedores (client + server + DB)
@@ -128,19 +135,19 @@ Variables necesarias:
 
 **`server/.env`**
 
-| Variable                | Para qué sirve                                                      | Valor de ejemplo / cómo obtenerlo                                    |
-| ----------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `PORT`                  | Puerto en el que escucha el server de Express.                      | `3000`                                                               |
-| `DB_NAME`               | Nombre de la base de datos Postgres.                                | `devhub_db`                                                          |
-| `DB_USER`               | Usuario de Postgres.                                                | `postgres`                                                           |
-| `DB_PASSWORD`           | Contraseña del usuario de Postgres.                                 | Vacío si tu instancia local no tiene password.                       |
-| `DB_HOST`               | Host de Postgres.                                                   | `127.0.0.1`                                                          |
-| `DB_PORT`               | Puerto de Postgres.                                                 | `5432`                                                               |
-| `DB_DIALECT`            | Dialecto que usa Sequelize.                                         | `postgres`                                                           |
-| `AUTH_SECRET`           | Clave usada por Auth.js para firmar sesiones/tokens.                | Cualquier string random y largo, ej. generado con `npx auth secret`. |
-| `CLOUDINARY_CLOUD_NAME` | Nombre de la cuenta de Cloudinary donde se suben imágenes.          | Panel de Cloudinary → Dashboard → "Cloud name".                      |
-| `CLOUDINARY_API_KEY`    | Credencial de API de Cloudinary.                                    | Panel de Cloudinary → Dashboard → "API Key".                         |
-| `CLOUDINARY_API_SECRET` | Secreto de API de Cloudinary. **No commitear nunca el valor real.** | Panel de Cloudinary → Dashboard → "API Secret".                      |
+| Variable                | Para qué sirve                                                                                                                                                                | Valor de ejemplo / cómo obtenerlo               |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `PORT`                  | Puerto en el que escucha el server de Express.                                                                                                                                | `3000`                                          |
+| `DB_NAME`               | Nombre de la base de datos Postgres.                                                                                                                                          | `devhub_db`                                     |
+| `DB_USER`               | Usuario de Postgres.                                                                                                                                                          | `postgres`                                      |
+| `DB_PASSWORD`           | Contraseña del usuario de Postgres.                                                                                                                                           | Vacío si tu instancia local no tiene password.  |
+| `DB_HOST`               | Host de Postgres.                                                                                                                                                             | `127.0.0.1`                                     |
+| `DB_PORT`               | Puerto de Postgres.                                                                                                                                                           | `5432`                                          |
+| `DB_DIALECT`            | Dialecto que usa Sequelize.                                                                                                                                                   | `postgres`                                      |
+| `AUTH_SECRET`           | Pensada para Auth.js. **Todavía no está en uso**: el login/registro actual es mock (bcrypt + un "usuario actual" en memoria del lado del server), sin JWT ni sesiones reales. | —                                               |
+| `CLOUDINARY_CLOUD_NAME` | Nombre de la cuenta de Cloudinary donde se suben imágenes.                                                                                                                    | Panel de Cloudinary → Dashboard → "Cloud name". |
+| `CLOUDINARY_API_KEY`    | Credencial de API de Cloudinary.                                                                                                                                              | Panel de Cloudinary → Dashboard → "API Key".    |
+| `CLOUDINARY_API_SECRET` | Secreto de API de Cloudinary. **No commitear nunca el valor real.**                                                                                                           | Panel de Cloudinary → Dashboard → "API Secret". |
 
 **`client/.env`**
 
@@ -166,7 +173,7 @@ Asegurate de que `server/.env` apunte correctamente a tu instancia.
 
 ### 5. Sincronizar los modelos
 
-No hay migraciones manuales: al levantar el server, Sequelize sincroniza los modelos (`users`, `posts`) automáticamente contra la base de datos indicada en `.env`.
+No hay migraciones manuales: al levantar el server, Sequelize sincroniza automáticamente todos los modelos definidos en `server/src/models/` contra la base de datos indicada en `.env`.
 
 ### 6. Levantar el proyecto en desarrollo
 
@@ -265,16 +272,17 @@ pnpm build:client   # compila TS + build de Vite a client/dist
 
 ## Flujo y metodología de trabajo
 
-| Rama         | Descripción                             |
-| ------------ | --------------------------------------- |
-| `main`       | Versión final de producción             |
-| `dev`        | Integración de todas las features       |
-| `feature/*`  | Nuevas funcionalidades                  |
-| `refactor/*` | Mejoras y reestructuración del código   |
-| `docs/*`     | Cambios en documentación                |
-| `fix/*`      | Corrección de errores                   |
-| `chore/*`    | Tareas de mantenimiento y configuración |
-| `test/*`     | Pruebas de código                       |
+| Rama         | Descripción                                      |
+| ------------ | ------------------------------------------------ |
+| `main`       | Versión final de producción                      |
+| `dev`        | Integración de todas las features                |
+| `feature/*`  | Nuevas funcionalidades                           |
+| `refactor/*` | Mejoras y reestructuración del código            |
+| `docs/*`     | Cambios en documentación                         |
+| `fix/*`      | Corrección de errores                            |
+| `chore/*`    | Tareas de mantenimiento y configuración          |
+| `test/*`     | Pruebas de código                                |
+| `ci/*`       | Cambios relacionados con la integración continua |
 
 ### Del cambio al merge
 
@@ -299,6 +307,7 @@ El proyecto usa [Conventional Commits](https://www.conventionalcommits.org/), va
 | `refactor:` | Reorganización de código                              |
 | `chore:`    | Configuración, dependencias o tareas de mantenimiento |
 | `test:`     | Agregado o modificación de pruebas                    |
+| `ci:`       | Cambios relacionados con la integración continua      |
 
 Además, el hook `pre-commit` corre `eslint --fix` y `prettier --write` sobre los archivos en stage (**lint-staged**).
 
