@@ -34,8 +34,7 @@ export function listBookmarks(req: Request, res: Response): void {
 
   if (!isBookmarkFilter(type)) {
     res.status(400).json({
-      message: "Datos inválidos",
-      errors: { type: ["Tipo inválido: usá all, snippet, article o question"] },
+      error: "Tipo inválido: usá all, snippet, article o question",
     });
     return;
   }
@@ -70,7 +69,7 @@ export function getBookmark(req: Request, res: Response): void {
   const bookmark = bookmarks.find((item) => item.id === req.params.idPost);
 
   if (!bookmark) {
-    res.status(404).json({ message: "Bookmark no encontrado" });
+    res.status(404).json({ error: "Bookmark no encontrado" });
     return;
   }
 
@@ -81,10 +80,7 @@ export function createBookmark(req: Request, res: Response): void {
   const parsed = createBookmarkSchema.safeParse(req.body);
 
   if (!parsed.success) {
-    res.status(400).json({
-      message: "Datos inválidos",
-      errors: parsed.error.flatten().fieldErrors,
-    });
+    res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Datos inválidos" });
     return;
   }
 

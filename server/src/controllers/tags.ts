@@ -30,7 +30,7 @@ export function getTagCard(req: Request, res: Response): void {
 
   if (!tag) {
     res.status(404).json({
-      message: "Tag not found",
+      error: "Tag no encontrado",
     });
     return;
   }

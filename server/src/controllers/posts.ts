@@ -37,7 +37,7 @@ export function getPostById(req: Request, res: Response): void {
   const post = postsService.getPostById(req.params.id);
 
   if (!post) {
-    res.status(404).json({ message: "Post not found" });
+    res.status(404).json({ error: "Post no encontrado" });
     return;
   }
 
@@ -60,7 +60,7 @@ export function createPost(req: Request, res: Response): void {
     content.trim() === ""
   ) {
     res.status(400).json({
-      message: "title and content are required",
+      error: "Título y contenido son obligatorios",
     });
     return;
   }
@@ -78,7 +78,7 @@ export function updatePost(req: Request, res: Response): void {
   const post = postsService.updatePost(req.params.id, req.body);
 
   if (!post) {
-    res.status(404).json({ message: "Post not found" });
+    res.status(404).json({ error: "Post no encontrado" });
     return;
   }
 
@@ -89,7 +89,7 @@ export function deletePost(req: Request, res: Response): void {
   const deleted = postsService.deletePost(req.params.id);
 
   if (!deleted) {
-    res.status(404).json({ message: "Post not found" });
+    res.status(404).json({ error: "Post no encontrado" });
     return;
   }
 
@@ -100,7 +100,7 @@ export function addLike(req: Request, res: Response): void {
   const post = postsService.addLike(req.params.id);
 
   if (!post) {
-    res.status(404).json({ message: "Post not found" });
+    res.status(404).json({ error: "Post no encontrado" });
     return;
   }
 
@@ -111,7 +111,7 @@ export function removeLike(req: Request, res: Response): void {
   const post = postsService.removeLike(req.params.id);
 
   if (!post) {
-    res.status(404).json({ message: "Post not found" });
+    res.status(404).json({ error: "Post no encontrado" });
     return;
   }
 
