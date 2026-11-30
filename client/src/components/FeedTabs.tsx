@@ -17,7 +17,7 @@ export function FeedTabs({ activeTab }: FeedTabsProps): JSX.Element {
   const navigate = useNavigate();
 
   const goToTab = (tab: FeedTab): void => {
-    navigate(`/?tab=${tab}`);
+    navigate(`/home?tab=${tab}`);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
