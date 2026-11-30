@@ -1,13 +1,36 @@
 import type { JSX } from "react";
+import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
+import { ActivitySideBar } from "@/components/ActivitySideBar";
+import { NavigationSideBar } from "@/components/NavigationSideBar";
+import { UserHydrator } from "@/components/UserHydrator";
+import { getMyProfile } from "@/services/users";
+import type { UserCardData } from "@/types/user";
 
 export default function MainLayout(): JSX.Element {
+  const [me, setMe] = useState<UserCardData | null>(null);
+
+  useEffect(() => {
+    void getMyProfile().then((profile) => {
+      if (profile) setMe(profile);
+    });
+  }, []);
+
   return (
-    <div className="flex min-h-screen">
-      sidebar
-      <main className="flex-1 p-8">
-        <Outlet />
-      </main>
-    </div>
+    <>
+      {me && <UserHydrator user={me} />}
+
+      <div className="flex h-screen w-full justify-center">
+        <div className="grid w-full max-w-310 grid-cols-[14rem_1fr_18rem] gap-8">
+          <NavigationSideBar />
+
+          <main className="overflow-y-auto py-6">
+            <Outlet />
+          </main>
+
+          <ActivitySideBar />
+        </div>
+      </div>
+    </>
   );
 }

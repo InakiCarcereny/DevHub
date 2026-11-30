@@ -1,16 +1,14 @@
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import type { ZodError, ZodTypeAny } from "zod";
-import { comments } from "../mocks/comments.mock";
+import { CURRENT_USER_ID } from "../data/users";
+import { authorOf, comments } from "../mocks/comments.mock";
 import {
   createCommentSchema,
   type UpdateCommentInput,
   updateCommentSchema,
 } from "../schemas/comment";
 import type { Comment } from "../types/comment";
-
-// El login del prototipo es simulado: las mutaciones actúan siempre como este usuario.
-const MOCK_CURRENT_USER = { id: "mock-user-1", username: "iñaki", avatarUrl: null };
 
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 100;
@@ -29,10 +27,6 @@ function sendNotFound(res: Response): void {
   res.status(404).json({ message: "Comentario no encontrado" });
 }
 
-/**
- * GET /api/v1/comments?idPost=&idParent=&idUser=&page=&limit=&sortBy=&order=
- * Solo se puede ordenar por createdAt. idParent=null devuelve los comentarios de primer nivel.
- */
 export function listComments(req: Request, res: Response): void {
   const { idPost, idParent, idUser } = req.query;
   let items: Comment[] = comments;
@@ -69,7 +63,6 @@ export function listComments(req: Request, res: Response): void {
   });
 }
 
-/** GET /api/v1/comments/:id */
 export function getComment(req: Request, res: Response): void {
   const comment = comments.find((item) => item.id === req.params.id);
 
@@ -81,7 +74,6 @@ export function getComment(req: Request, res: Response): void {
   res.json(comment);
 }
 
-/** POST /api/v1/comments: responde 201 con el comentario nuevo, sin guardarlo. */
 export function createComment(req: Request, res: Response): void {
   const parsed = createCommentSchema.safeParse(req.body);
 
@@ -96,11 +88,11 @@ export function createComment(req: Request, res: Response): void {
     id: randomUUID(),
     idPost,
     idParent: idParent ?? null,
-    idUser: MOCK_CURRENT_USER.id,
+    idUser: CURRENT_USER_ID,
     codeLine: null,
     content,
     createdAt: new Date().toISOString(),
-    author: { ...MOCK_CURRENT_USER },
+    author: authorOf(CURRENT_USER_ID),
   };
 
   res.status(201).json(created);
@@ -126,17 +118,14 @@ function applyUpdate(req: Request, res: Response, schema: ZodTypeAny): void {
   res.json({ ...existing, ...changes });
 }
 
-/** PUT /api/v1/comments/:id: reemplazo completo (content obligatorio), sin guardar. */
 export function replaceComment(req: Request, res: Response): void {
   applyUpdate(req, res, updateCommentSchema);
 }
 
-/** PATCH /api/v1/comments/:id: actualización parcial, sin guardar. */
 export function patchComment(req: Request, res: Response): void {
   applyUpdate(req, res, updateCommentSchema.partial());
 }
 
-/** DELETE /api/v1/comments/:id: responde 204 sin borrar nada. */
 export function deleteComment(req: Request, res: Response): void {
   if (!comments.some((item) => item.id === req.params.id)) {
     sendNotFound(res);

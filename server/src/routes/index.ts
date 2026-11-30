@@ -1,10 +1,16 @@
 import { Router } from "express";
 
-import usersRoutes from "@/routes/users.routes";
-import commentsRoutes from "./comments.routes";
+import authRouter from "@/routes/auth";
+import postsRouter from "@/routes/posts";
+import tagsRouter from "@/routes/tags";
+import usersRoutes from "@/routes/users";
+import commentsRoutes from "@/routes/comments.routes";
 
 const router = Router();
 
+router.use("/v1/auth", authRouter);
+router.use("/v1/posts", postsRouter);
+router.use("/v1/tags", tagsRouter);
 router.use("/v1/users", usersRoutes);
 router.use("/v1/comments", commentsRoutes);
 

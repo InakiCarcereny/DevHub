@@ -3,6 +3,7 @@ export interface MockUserRecord {
   bio: string | null;
   coverUrl: string | null;
   createdAt: string;
+  email: string;
   id: string;
   location: string | null;
   username: string;

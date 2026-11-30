@@ -7,14 +7,22 @@ import Bookmarks from "@/pages/Bookmarks";
 import Explore from "@/pages/Explore";
 import Home from "@/pages/Home";
 import PostComments from "@/pages/PostComments";
+import Landing from "@/pages/Landing";
+import PostDetail from "@/pages/PostDetail";
 import Profile from "@/pages/Profile";
 import TagPage from "@/pages/TagPage";
 import UserProfile from "@/pages/UserProfile";
+import GuestRoute from "@/router/GuestRoute";
 import ProtectedRoute from "@/router/ProtectedRoute";
 
 export const router = createBrowserRouter([
+  { path: "/", element: <Landing /> },
   {
-    element: <AuthLayout />,
+    element: (
+      <GuestRoute>
+        <AuthLayout />
+      </GuestRoute>
+    ),
     children: [
       { path: "/login", element: <Login /> },
       { path: "/register", element: <Register /> },
@@ -27,13 +35,14 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
     children: [
-      { path: "/", element: <Home /> },
+      { path: "/home", element: <Home /> },
       { path: "/explore", element: <Explore /> },
       { path: "/bookmarks", element: <Bookmarks /> },
       { path: "/posts/:id/comments", element: <PostComments /> },
       { path: "/profile", element: <Profile /> },
       { path: "/users/:handle", element: <UserProfile /> },
       { path: "/tags/:tag", element: <TagPage /> },
+      { path: "/posts/:id", element: <PostDetail /> },
     ],
   },
 ]);

@@ -57,13 +57,13 @@ function list(query: object): ListBody {
 describe("comments controller", () => {
   it("lista paginado y filtra por idPost", () => {
     const res = run(listComments, {
-      query: { idPost: "mock-post-1", limit: "3", sortBy: "createdAt", order: "asc" },
+      query: { idPost: "post-1", limit: "3", sortBy: "createdAt", order: "asc" },
     });
     const body = res.body as ListBody;
 
     expect(res.statusCode).toBe(200);
     expect(body.data).toHaveLength(3);
-    expect(body.data.every((comment) => comment.idPost === "mock-post-1")).toBe(true);
+    expect(body.data.every((comment) => comment.idPost === "post-1")).toBe(true);
     expect(body.meta.limit).toBe(3);
     expect(body.meta.totalPages).toBe(Math.ceil(body.meta.total / 3));
   });
@@ -77,21 +77,21 @@ describe("comments controller", () => {
   });
 
   it("idParent=null devuelve solo comentarios de primer nivel", () => {
-    const body = list({ idPost: "mock-post-1", idParent: "null" });
+    const body = list({ idPost: "post-1", idParent: "null" });
 
     expect(body.data.length).toBeGreaterThan(0);
     expect(body.data.every((comment) => comment.idParent === null)).toBe(true);
   });
 
   it("devuelve el detalle o 404", () => {
-    expect(run(getComment, { params: { id: "mock-comment-1" } }).statusCode).toBe(200);
+    expect(run(getComment, { params: { id: "comment-1" } }).statusCode).toBe(200);
     expect(run(getComment, { params: { id: "nope" } }).statusCode).toBe(404);
   });
 
   it("POST responde 201 con el autor mock y sin persistir", () => {
     const before = list({ limit: "100" }).meta.total;
     const res = run(createComment, {
-      body: { content: "  hola  ", idPost: "mock-post-1", idParent: "mock-comment-1" },
+      body: { content: "  hola  ", idPost: "post-1", idParent: "comment-1" },
     });
     const created = res.body as {
       content: string;
@@ -101,13 +101,13 @@ describe("comments controller", () => {
 
     expect(res.statusCode).toBe(201);
     expect(created.content).toBe("hola");
-    expect(created.idParent).toBe("mock-comment-1");
-    expect(created.author.username).toBe("iñaki");
+    expect(created.idParent).toBe("comment-1");
+    expect(created.author.username).toBe("inaki.carcereny");
     expect(list({ limit: "100" }).meta.total).toBe(before);
   });
 
   it("POST valida el body", () => {
-    const res = run(createComment, { body: { content: "   ", idPost: "mock-post-1" } });
+    const res = run(createComment, { body: { content: "   ", idPost: "post-1" } });
 
     expect(res.statusCode).toBe(400);
     expect(res.body).toMatchObject({
@@ -116,18 +116,18 @@ describe("comments controller", () => {
   });
 
   it("PUT exige content, PATCH no", () => {
-    const params = { id: "mock-comment-1" };
+    const params = { id: "comment-1" };
 
     expect(run(replaceComment, { params, body: {} }).statusCode).toBe(400);
     expect(run(patchComment, { params, body: {} }).statusCode).toBe(200);
     expect(run(patchComment, { params, body: { content: "editado" } }).body).toMatchObject({
-      id: "mock-comment-1",
+      id: "comment-1",
       content: "editado",
     });
   });
 
   it("DELETE responde 204 o 404", () => {
-    expect(run(deleteComment, { params: { id: "mock-comment-1" } }).statusCode).toBe(204);
+    expect(run(deleteComment, { params: { id: "comment-1" } }).statusCode).toBe(204);
     expect(run(deleteComment, { params: { id: "nope" } }).statusCode).toBe(404);
   });
 });
