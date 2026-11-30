@@ -14,6 +14,8 @@ import TagPage from "@/pages/TagPage";
 import UserProfile from "@/pages/UserProfile";
 import GuestRoute from "@/router/GuestRoute";
 import ProtectedRoute from "@/router/ProtectedRoute";
+import ExploreTags from "@/pages/ExploreTags";
+import ExploreUsers from "@/pages/ExploreUsers";
 
 export const router = createBrowserRouter([
   { path: "/", element: <Landing /> },
@@ -37,6 +39,8 @@ export const router = createBrowserRouter([
     children: [
       { path: "/home", element: <Home /> },
       { path: "/explore", element: <Explore /> },
+      { path: "/explore/users", element: <ExploreUsers /> },
+      { path: "/explore/tags", element: <ExploreTags /> },
       { path: "/bookmarks", element: <Bookmarks /> },
       { path: "/profile", element: <Profile /> },
       { path: "/profile/:tab", element: <FollowList /> },

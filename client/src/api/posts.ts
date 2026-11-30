@@ -1,5 +1,5 @@
 import api from "@/api/client";
-import type { CreatePostInput, PaginatedPosts, Post } from "@/types/post";
+import type { CreatePostInput, PaginatedPosts, Post, PostType } from "@/types/post";
 
 export type FeedTab = "for-you" | "following";
 
@@ -9,6 +9,8 @@ export interface GetPostsOptions {
   sortBy?: "createdAt" | "likesCount";
   order?: "asc" | "desc";
   tab?: FeedTab;
+  query?: string;
+  type?: PostType;
 }
 
 export async function getPosts(options: GetPostsOptions = {}): Promise<PaginatedPosts> {
@@ -19,6 +21,8 @@ export async function getPosts(options: GetPostsOptions = {}): Promise<Paginated
       sortBy: options.sortBy,
       order: options.order,
       tab: options.tab,
+      q: options.query,
+      type: options.type,
     },
   });
 
