@@ -9,15 +9,7 @@ import {
   updateCommentSchema,
 } from "@/schemas/comment";
 import type { Comment } from "@/types/comment";
-
-const DEFAULT_LIMIT = 10;
-const MAX_LIMIT = 100;
-
-function toPositiveInt(value: unknown, fallback: number): number {
-  const parsed = typeof value === "string" ? Number.parseInt(value, 10) : Number.NaN;
-
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
-}
+import { DEFAULT_LIMIT, MAX_LIMIT, toPositiveInt } from "@/utils/pagination";
 
 function sendValidationError(res: Response, error: ZodError): void {
   res.status(400).json({ error: error.issues[0]?.message ?? "Datos inválidos" });

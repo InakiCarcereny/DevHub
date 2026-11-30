@@ -3,16 +3,9 @@ import { bookmarks } from "@/data/bookmarks";
 import { CURRENT_USER_ID } from "@/data/users";
 import { createBookmarkSchema } from "@/schemas/bookmark";
 import { type BookmarkCounts, type BookmarkedPost, isBookmarkFilter } from "@/types/bookmark";
+import { DEFAULT_LIMIT, MAX_LIMIT, toPositiveInt } from "@/utils/pagination";
 
-const DEFAULT_LIMIT = 10;
-const MAX_LIMIT = 100;
 const SORT_FIELDS = ["bookmarkedAt", "createdAt"] as const;
-
-function toPositiveInt(value: unknown, fallback: number): number {
-  const parsed = typeof value === "string" ? Number.parseInt(value, 10) : Number.NaN;
-
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
-}
 
 function countByType(items: BookmarkedPost[]): BookmarkCounts {
   const counts: BookmarkCounts = {
