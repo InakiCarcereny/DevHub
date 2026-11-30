@@ -1,5 +1,3 @@
-"use client";
-
 import { Bookmark, Heart, MessageCircle, Repeat2 } from "lucide-react";
 import type { JSX, MouseEvent } from "react";
 import { PostCardFooterButton } from "@/components/PostCardFooterButton";
