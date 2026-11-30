@@ -11,7 +11,7 @@ import {
   searchUsers,
   unfollow,
   updateMe,
-} from "@/controllers/users.controller";
+} from "@/controllers/users";
 
 const router = Router();
 

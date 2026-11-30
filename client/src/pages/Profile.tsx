@@ -1,18 +1,24 @@
 import type { JSX } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PostsPlaceholder } from "@/components/PostsPlaceholder";
+import { PostList } from "@/components/PostList";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { ProfileTabs } from "@/components/ProfileTabs";
+import { getUserPosts, getUserReposts } from "@/services/posts";
 import { getMyProfile } from "@/services/users";
 import { useModalStore } from "@/stores/modal-store";
+import type { Post } from "@/types/post";
 import type { UserProfile } from "@/types/user";
 
 export default function Profile(): JSX.Element {
   const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [userPosts, setUserPosts] = useState<Post[]>([]);
+  const [userReposts, setUserReposts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
 
   const isEditModalOpen = useModalStore((s) => s.isOpen && s.type === "edit-profile");
   const wasEditModalOpen = useRef(false);
+  const isPublishModalOpen = useModalStore((s) => s.isOpen && s.type === "create-post");
+  const wasPublishModalOpen = useRef(false);
 
   const fetchProfile = useCallback(async (): Promise<UserProfile | null> => {
     return getMyProfile();
@@ -34,6 +40,25 @@ export default function Profile(): JSX.Element {
   }, [fetchProfile]);
 
   useEffect(() => {
+    if (!profile) return;
+
+    let active = true;
+
+    void Promise.all([getUserPosts(profile.username), getUserReposts(profile.username)]).then(
+      ([posts, reposts]) => {
+        if (!active) return;
+
+        setUserPosts(posts);
+        setUserReposts(reposts);
+      },
+    );
+
+    return (): void => {
+      active = false;
+    };
+  }, [profile]);
+
+  useEffect(() => {
     if (wasEditModalOpen.current && !isEditModalOpen) {
       void fetchProfile().then((data) => {
         if (data) setProfile(data);
@@ -42,6 +67,14 @@ export default function Profile(): JSX.Element {
 
     wasEditModalOpen.current = isEditModalOpen;
   }, [isEditModalOpen, fetchProfile]);
+
+  useEffect(() => {
+    if (wasPublishModalOpen.current && !isPublishModalOpen && profile) {
+      void getUserPosts(profile.username).then(setUserPosts);
+    }
+
+    wasPublishModalOpen.current = isPublishModalOpen;
+  }, [isPublishModalOpen, profile]);
 
   if (loading) {
     return <p className="font-light text-[#7e8288] text-sm">Cargando perfil...</p>;
@@ -56,8 +89,8 @@ export default function Profile(): JSX.Element {
       <ProfileHeader isOwnProfile profile={profile} />
 
       <ProfileTabs
-        postsSlot={<PostsPlaceholder message="Todavía no hay posts para mostrar." />}
-        repostsSlot={<PostsPlaceholder message="Todavía no hizo reposts." />}
+        postsSlot={<PostList emptyMessage="Todavía no hay posts para mostrar." posts={userPosts} />}
+        repostsSlot={<PostList emptyMessage="Todavía no hizo reposts." posts={userReposts} />}
       />
     </div>
   );

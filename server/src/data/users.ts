@@ -1,6 +1,10 @@
 import type { MockUserRecord } from "@/types/user";
 
-export const CURRENT_USER_ID = "u1";
+export let CURRENT_USER_ID = "u1";
+
+export function setCurrentSessionUser(id: string): void {
+  CURRENT_USER_ID = id;
+}
 
 export const mockUsers: MockUserRecord[] = [
   {
@@ -8,6 +12,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: "Estudiante de Ingeniería en Sistemas, me gusta el backend.",
     coverUrl: null,
     createdAt: "2024-03-01T12:00:00.000Z",
+    email: "inaki.carcereny@devhub.dev",
     id: "u1",
     location: "Córdoba, Argentina",
     username: "inaki.carcereny",
@@ -18,6 +23,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: "Frontend developer, fan de React y TypeScript.",
     coverUrl: null,
     createdAt: "2024-01-15T12:00:00.000Z",
+    email: "valentin.depascale@devhub.dev",
     id: "u2",
     location: "Rosario, Argentina",
     username: "valentin.depascale",
@@ -28,6 +34,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: "DevOps y bases de datos.",
     coverUrl: null,
     createdAt: "2023-11-20T12:00:00.000Z",
+    email: "joaquin.marcilese@devhub.dev",
     id: "u3",
     location: "Buenos Aires, Argentina",
     username: "joaquin.marcilese",
@@ -38,6 +45,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: "Full-stack, me gusta el open source.",
     coverUrl: null,
     createdAt: "2024-05-10T12:00:00.000Z",
+    email: "alan.hansen@devhub.dev",
     id: "u4",
     location: null,
     username: "alan.hansen",
@@ -48,6 +56,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: null,
     coverUrl: null,
     createdAt: "2024-06-02T12:00:00.000Z",
+    email: "ezequiel.barrionuevo@devhub.dev",
     id: "u5",
     location: "Mendoza, Argentina",
     username: "ezequiel.barrionuevo",
@@ -58,6 +67,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: "Explorando Rust y sistemas distribuidos.",
     coverUrl: null,
     createdAt: "2024-02-18T12:00:00.000Z",
+    email: "naim.neman@devhub.dev",
     id: "u6",
     location: null,
     username: "naim.neman",
@@ -68,6 +78,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: "Siempre aprendiendo algo nuevo.",
     coverUrl: null,
     createdAt: "2024-07-22T12:00:00.000Z",
+    email: "sofia.gimenez@devhub.dev",
     id: "u7",
     location: "La Plata, Argentina",
     username: "sofia.gimenez",
@@ -78,6 +89,7 @@ export const mockUsers: MockUserRecord[] = [
     bio: "Mobile dev, Kotlin y Swift.",
     coverUrl: null,
     createdAt: "2024-04-09T12:00:00.000Z",
+    email: "lucas.fernandez@devhub.dev",
     id: "u8",
     location: null,
     username: "lucas.fernandez",
