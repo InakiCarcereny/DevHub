@@ -1,8 +1,7 @@
 import type { JSX, KeyboardEvent } from "react";
 import { useNavigate } from "react-router-dom";
+import type { FeedTab } from "@/services/posts";
 import { cn } from "@/utils/cn";
-
-import type { FeedTab } from "@/api/posts";
 
 const TABS = [
   { label: "para ti", value: "for-you" },

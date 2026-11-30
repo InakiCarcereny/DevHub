@@ -1,9 +1,9 @@
 import type { JSX } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getUserPosts, getUserReposts } from "@/api/posts";
 import { PostList } from "@/components/PostList";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { ProfileTabs } from "@/components/ProfileTabs";
+import { getUserPosts, getUserReposts } from "@/services/posts";
 import { getMyProfile } from "@/services/users";
 import { useModalStore } from "@/stores/modal-store";
 import type { Post } from "@/types/post";

@@ -1,19 +1,18 @@
-import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-
-import { getPosts } from "@/api/posts";
-import { getFollowedTags, getTrendingTags, searchTags } from "@/api/tags";
 import { ExploreFilters } from "@/components/ExploreFilters";
 import { ExploreSearch } from "@/components/ExploreSearch";
 import { ExploreTagCard } from "@/components/ExploreTagCard";
 import { ExploreUserCard } from "@/components/ExploreUserCard";
 import { PostCard } from "@/components/PostCard";
 import { CardWrapper } from "@/components/ui/CardWrapper";
+import { getPosts } from "@/services/posts";
+import { getFollowedTags, getTrendingTags, searchTags } from "@/services/tags";
 import { getSuggestedUsers, searchExploreUsers } from "@/services/users";
+import type { ExploreUserCardData } from "@/types/explore";
 import type { Post, PostType } from "@/types/post";
 import type { TagCardData } from "@/types/tag";
-import type { ExploreUserCardData } from "@/types/explore";
 import { buildExploreSection } from "@/utils/build-explore-section";
 import { cn } from "@/utils/cn";
 

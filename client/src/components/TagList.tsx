@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
 import type { JSX } from "react";
-
-import { getFollowedTags } from "@/api/tags";
+import { useEffect, useState } from "react";
 import { TagItem } from "@/components/TagItem";
+import { getFollowedTags } from "@/services/tags";
 import type { TagCardData } from "@/types/tag";
 
 export function TagList(): JSX.Element | null {

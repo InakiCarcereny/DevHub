@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-
-import { getPostsByTag } from "@/api/posts";
-import { getTagByLabel } from "@/api/tags";
 import { PostList } from "@/components/PostList";
 import { TagHeader } from "@/components/TagHeader";
+import { getPostsByTag } from "@/services/posts";
+import { getTagByLabel } from "@/services/tags";
 import type { Post } from "@/types/post";
 import type { TagCardData } from "@/types/tag";
 

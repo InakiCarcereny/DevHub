@@ -1,12 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-
-import { getPosts, type FeedTab } from "@/api/posts";
 import { Composer } from "@/components/Composer";
 import { FeedTabs } from "@/components/FeedTabs";
 import { PostList } from "@/components/PostList";
 import { Button } from "@/components/ui/Button";
+import { type FeedTab, getPosts } from "@/services/posts";
 import type { Post } from "@/types/post";
 
 export default function Home(): JSX.Element {

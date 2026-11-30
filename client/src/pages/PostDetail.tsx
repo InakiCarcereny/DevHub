@@ -1,11 +1,10 @@
 import { ArrowLeft } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-
-import { getPostById } from "@/api/posts";
 import { CommentsSection } from "@/components/CommentsSection";
 import { PostCard } from "@/components/PostCard";
+import { getPostById } from "@/services/posts";
 import type { Post } from "@/types/post";
 
 export default function PostDetail(): JSX.Element {
