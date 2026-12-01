@@ -200,7 +200,7 @@ importers:
         specifier: 22.8.6
         version: 22.8.6
       tsc-alias:
-        specifier: ^1.9.12
+        specifier: 1.9.12
         version: 1.9.12
       tsx:
         specifier: 4.19.2
